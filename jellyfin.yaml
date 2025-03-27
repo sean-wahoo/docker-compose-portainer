@@ -2,7 +2,6 @@ services:
   jellyfin:
     image: jellyfin/jellyfin
     container_name: jellyfin
-    user: 1000:1000
     network_mode: 'host'
     restart: 'unless-stopped'
     extra_hosts:
@@ -13,18 +12,12 @@ services:
       - type: bind
         source: nfs_music
         target: /music
-        volume:
-          nocopy: true
       - type: bind
         source: nfs_movies
         target: /movies
-        volume:
-          nocopy: true
       - type: bind
         source: nfs_tv
         target: /tv
-        volume:
-          nocopy: true
 
 volumes:
   nfs_music:
