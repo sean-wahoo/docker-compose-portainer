@@ -23,15 +23,15 @@ volumes:
   nfs_music:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,rw"
+      o: "nfsvers=4,addr=10.69.1.10,nolock,soft,rw"
       device: ":/mnt/plex-media/music"
   nfs_movies:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,rw"
+      o: "nfsvers=4,addr=10.69.1.10,nolock,soft,rw"
       device: ":/mnt/plex-media/movies"
   nfs_tv:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,rw"
+      o: "nfsvers=4,addr=10.69.1.10,nolock,soft,rw"
       device: ":/mnt/plex-media/tv"
