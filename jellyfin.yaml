@@ -1,3 +1,20 @@
+volumes:
+  nfs_music:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,soft,rw"
+      device: ":/mnt/plex-media/music"
+  nfs_movies:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,soft,rw"
+      device: ":/mnt/plex-media/movies"
+  nfs_tv:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,soft,rw"
+      device: ":/mnt/plex-media/tv"
+
 services:
   jellyfin:
     image: jellyfin/jellyfin
@@ -20,19 +37,3 @@ services:
         source: nfs_tv
         target: /tv
 
-volumes:
-  nfs_music:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
-      device: ":/mnt/plex-media/music"
-  nfs_movies:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
-      device: ":/mnt/plex-media/movies"
-  nfs_tv:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
-      device: ":/mnt/plex-media/tv"
