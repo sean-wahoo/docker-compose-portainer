@@ -31,10 +31,6 @@ services:
       # - type: bind
       #   source: nfs_music
       #   target: /music
-      - type: bind
-        source: nfs_movies
-        target: /movies
-      - type: bind
-        source: nfs_tv
-        target: /tv
+      - nfs_music:/movies
+      - nfs_music:/tv
 
