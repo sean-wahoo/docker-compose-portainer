@@ -4,6 +4,7 @@ services:
     container_name: jellyfin
     network_mode: 'host'
     restart: 'unless-stopped'
+    user: 911:911
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     volumes:
