@@ -2,17 +2,17 @@ volumes:
   nfs_music:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
       device: ":/mnt/plex-media/music"
   nfs_movies:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
       device: ":/mnt/plex-media/movies"
   nfs_tv:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,soft,rw"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
       device: ":/mnt/plex-media/tv"
 
 services:
@@ -27,9 +27,10 @@ services:
     volumes:
       - /docker-data/jellyfin/config:/config
       - /docker-data/jellyfin/cache:/cache
-      - type: bind
-        source: nfs_music
-        target: /music
+      - nfs_music:/music
+      # - type: bind
+      #   source: nfs_music
+      #   target: /music
       - type: bind
         source: nfs_movies
         target: /movies
