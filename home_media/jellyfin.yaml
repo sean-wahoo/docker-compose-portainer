@@ -28,9 +28,6 @@ services:
       - /docker-data/jellyfin/config:/config
       - /docker-data/jellyfin/cache:/cache
       - nfs_music:/music
-      # - type: bind
-      #   source: nfs_music
-      #   target: /music
       - nfs_movies:/movies
       - nfs_tv:/tv
 
