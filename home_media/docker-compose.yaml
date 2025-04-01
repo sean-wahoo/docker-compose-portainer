@@ -1,1 +1,2 @@
-include: ./jellyfin.yaml
+include: 
+  - ./jellyfin.yaml
