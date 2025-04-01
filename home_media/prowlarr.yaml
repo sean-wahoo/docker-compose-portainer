@@ -3,7 +3,7 @@ services:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
     env_file:
-      - .env
+      - stack.env
     volumes:
       - /docker-data/prowlarr/config:/config
     ports:

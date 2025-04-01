@@ -4,7 +4,7 @@ services:
     image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
     env_file:
-      - .env
+      - stack.env
     volumes:
       - /docker-data/radarr/config:/config
       - nfs_movies:/movies #optional
