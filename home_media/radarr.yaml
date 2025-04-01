@@ -3,8 +3,8 @@ services:
   radarr:
     image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
-    environment:
-      - TZ=Etc/UTC
+    env_file:
+      - .env
     volumes:
       - /docker-data/radarr/config:/config
       - nfs_movies:/movies #optional

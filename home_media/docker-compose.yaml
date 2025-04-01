@@ -20,9 +20,6 @@ volumes:
       o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
       device: ":/mnt/filestorage/downloads"
 
-env_file:
-  - stack.env
-
 include: 
   - ./jellyfin.yaml
   - ./prowlarr.yaml

@@ -2,8 +2,8 @@ services:
   lidarr:
     image: lscr.io/linuxserver/lidarr:latest
     container_name: lidarr
-    environment:
-      - TZ=Etc/UTC
+    env_file:
+      - .env
     volumes:
       - /docker-data/lidarr/config:/config
       - nfs_music:/music #optional
