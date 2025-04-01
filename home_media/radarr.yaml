@@ -1,0 +1,16 @@
+---
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - /docker-data/radarr/config:/config
+      - nfs_movies:/movies #optional
+      - nfs_downloads:/downloads #optional
+    ports:
+      - 7878:7878
+    restart: unless-stopped

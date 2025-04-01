@@ -1,2 +1,28 @@
+volumes:
+  nfs_music:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
+      device: ":/mnt/plex-media/music"
+  nfs_movies:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
+      device: ":/mnt/plex-media/movies"
+  nfs_tv:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
+      device: ":/mnt/plex-media/tv"
+  nfs_downloads:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
+      device: ":/mnt/filestorage/downloads"
+
 include: 
   - ./jellyfin.yaml
+  - ./prowlarr.yaml
+  - ./lidarr.yaml
+  - ./radarr.yaml
+  - ./sonarr.yaml

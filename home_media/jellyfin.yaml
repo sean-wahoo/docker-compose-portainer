@@ -1,20 +1,3 @@
-volumes:
-  nfs_music:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
-      device: ":/mnt/plex-media/music"
-  nfs_movies:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
-      device: ":/mnt/plex-media/movies"
-  nfs_tv:
-    driver_opts:
-      type: "nfs"
-      o: "addr=10.69.1.10,nolock,soft,ro,nfsvers=4"
-      device: ":/mnt/plex-media/tv"
-
 services:
   jellyfin:
     image: jellyfin/jellyfin
@@ -30,4 +13,3 @@ services:
       - nfs_music:/music
       - nfs_movies:/movies
       - nfs_tv:/tv
-
