@@ -8,7 +8,7 @@ services:
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://false.i2p"
     env_file: 
-      - path: ./stack.env
+      - path: stack.env
         required: true
     ports:
       - 127.0.0.1:4444:4444
