@@ -6,7 +6,6 @@ services:
       - "--port=${EXT_PORT}"
       - "--http.address=${INTERNAL_IP}"
       - "--http.port=7657"
-      - "--http.address=10.69.2.248"
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://false.i2p"
     env_file: 
