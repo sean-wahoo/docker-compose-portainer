@@ -7,7 +7,7 @@ services:
       - "--port=${EXT_PORT}"
       - "--http.port=7657"
       - "--http.strictheaders=false"
-      - "--httpproxy.outproxy=http://false.i2p"
+      - "--httpproxy.outproxy=http://exit.stormycloud.i2p"
     env_file: 
       - path: stack.env
         required: true
