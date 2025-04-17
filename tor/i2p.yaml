@@ -4,7 +4,7 @@ services:
     image: purplei2p/i2pd
     command:
       - "--port=${EXT_PORT}"
-      - "--address=${INTERNAL_IP}"
+      - "--http.address=${INTERNAL_IP}"
       - "--http.port=7657"
       - "--http.address=10.69.2.248"
       - "--http.strictheaders=false"
