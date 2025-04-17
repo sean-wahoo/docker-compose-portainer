@@ -3,8 +3,8 @@ services:
     container_name: i2p
     image: purplei2p/i2pd
     command:
+      - "--address4=${INTERNAL_IP}"
       - "--port=${EXT_PORT}"
-      - "--http.address=${INTERNAL_IP}"
       - "--http.port=7657"
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://false.i2p"
@@ -14,6 +14,7 @@ services:
     ports:
       - 4444:4444
       - 4445:4445
+      - 4447:4447
       - 7657:7657
       - 7658:7658
       - ${EXT_PORT}:${EXT_PORT}
