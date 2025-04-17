@@ -11,10 +11,10 @@ services:
       - path: stack.env
         required: true
     ports:
-      - 127.0.0.1:4444:4444
-      - 127.0.0.1:4445:4445
-      - 127.0.0.1:7657:7657
-      - 127.0.0.1:7658:7658
+      - 4444:4444
+      - 4445:4445
+      - 7657:7657
+      - 7658:7658
       - ${EXT_PORT}:${EXT_PORT}
       - ${EXT_PORT}:${EXT_PORT}/udp
     volumes:
