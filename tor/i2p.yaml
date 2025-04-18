@@ -1,6 +1,6 @@
 services:
-  i2p:
-    container_name: i2p
+  i2pdaemon:
+    container_name: i2pdaemon
     image: purplei2p/i2pd
     command:
       - "--address4=${INTERNAL_IP}"
@@ -8,6 +8,8 @@ services:
       - "--http.port=7657"
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://exit.stormycloud.i2p"
+      - "--i2cp.address=${INTERNAL_IP}"
+      - "--i2cp.port=7654"
     env_file: 
       - path: stack.env
         required: true
@@ -15,11 +17,29 @@ services:
       - 4444:4444
       - 4445:4445
       - 4447:4447
+      - 7654:7654
       - 7657:7657
       - 7658:7658
       - ${EXT_PORT}:${EXT_PORT}
       - ${EXT_PORT}:${EXT_PORT}/udp
     volumes:
       - i2pconfig:/home/i2pd
-      - i2psnark:/i2psnark
-      - nfs_i2p:/downloads
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 30000
+        hard: 40000
+  i2psnark:
+    container_name: i2psnark
+    image: ypopovych/i2psnark:latest
+    depends_on:
+      - i2pdaemon
+    volumes:
+      - i2psnark:/snark/config
+      - nfs_i2p:/snark/downloads
+    ports:
+      - "8002:8002"
+    env_file: 
+      - path: stack.env
+        required: true
+    restart: unless-stopped
