@@ -14,7 +14,9 @@ services:
     restart: unless-stopped
     volumes:
       - tor:/var/lib/tor/monerod
-      - ./torrc:/etc/tor/torrc
+      - type: bind
+        source: ./torrc
+        target: /etc/tor/torrc
     networks:
       - tor
         # ipv4_address: 172.31.255.250
