@@ -1,0 +1,7 @@
+networks:
+  tor:
+    external: true
+
+include:
+  - volumes.yaml
+  - monero.yaml
