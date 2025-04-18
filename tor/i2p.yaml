@@ -8,6 +8,7 @@ services:
       - "--http.port=7657"
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://exit.stormycloud.i2p"
+      - "--i2cp.enabled=true"
       - "--i2cp.address=${INTERNAL_IP}"
       - "--i2cp.port=7654"
     env_file: 
