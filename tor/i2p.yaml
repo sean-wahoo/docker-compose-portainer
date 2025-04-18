@@ -9,7 +9,7 @@ services:
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://exit.stormycloud.i2p"
       - "--i2cp.enabled=true"
-      - "--i2cp.address=${INTERNAL_IP}"
+      - "--i2cp.address=0.0.0.0"
       - "--i2cp.port=7654"
     env_file: 
       - path: stack.env
@@ -39,7 +39,7 @@ services:
       - i2psnark:/snark/config
       - nfs_i2p:/snark/downloads
     ports:
-      - "8002:8002"
+      - 8002:8002
     env_file: 
       - path: stack.env
         required: true
