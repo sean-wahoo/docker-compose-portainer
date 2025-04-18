@@ -1,8 +1,14 @@
 volumes:
   i2pconfig:
   i2psnark:
-  nfs_i2p:
+  qbittorrent:
+  nfs_qbittorrent:
     driver_opts:
       type: "nfs"
       o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
-      device: ":/mnt/filestorage/downloads/i2p"
+      device: ":/mnt/filestorage/downloads/qbittorrent"
+  nfs_i2psnark:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/i2psnark"

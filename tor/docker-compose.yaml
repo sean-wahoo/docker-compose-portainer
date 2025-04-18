@@ -1,3 +1,4 @@
 include: 
-  - ./volumes.yaml
-  - ./i2p.yaml
+  - volumes.yaml
+  - i2p.yaml
+  - qbittorrent.yaml

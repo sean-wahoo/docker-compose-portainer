@@ -37,7 +37,7 @@ services:
       - i2pdaemon
     volumes:
       - i2psnark:/snark/config
-      - nfs_i2p:/snark/downloads
+      - nfs_i2psnark:/snark/downloads
     ports:
       - 8002:8002
     env_file: 
