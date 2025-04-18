@@ -1,12 +1,12 @@
 volumes:
   tor:
+  nfs_monero_tor:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/monero/tor"
   nfs_monero_data:
     driver_opts:
       type: "nfs"
       o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
       device: ":/mnt/filestorage/downloads/monero/data"
-  # nfs_monero_tor:
-  #   driver_opts:
-  #     type: "nfs"
-  #     o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
-  #     device: ":/mnt/filestorage/downloads/monero/tor"
