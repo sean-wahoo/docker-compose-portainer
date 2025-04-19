@@ -5,3 +5,4 @@ include:
   - ./lidarr.yaml
   - ./radarr.yaml
   - ./sonarr.yaml
+  - ./flaresolverr.yaml
