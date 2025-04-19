@@ -1,0 +1,10 @@
+services:
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    ports:
+      - 8191:8191
+    env_file:
+      - stack.env
+    restart: unless-stopped
+
