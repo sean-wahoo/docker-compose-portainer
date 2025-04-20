@@ -2,12 +2,18 @@ services:
   i2pdaemon:
     container_name: i2pdaemon
     image: purplei2p/i2pd
+    networks:
+      tor:
+        ipv4_address: 172.28.69.10
     command:
-      - "--address4=${INTERNAL_IP}"
-      - "--port=${EXT_PORT}"
+      - "--port=${EXT_PORT:-12345}"
       - "--http.port=7657"
+      - "--loglevel=info"
       - "--http.strictheaders=false"
       - "--httpproxy.outproxy=http://exit.stormycloud.i2p"
+      - "--sam.enabled=true"
+      - "--sam.address=0.0.0.0"
+      - "--sam.port=7656"
       - "--i2cp.enabled=true"
       - "--i2cp.address=0.0.0.0"
       - "--i2cp.port=7654"
@@ -19,10 +25,11 @@ services:
       - 4445:4445
       - 4447:4447
       - 7654:7654
+      - 7656:7656
       - 7657:7657
       - 7658:7658
-      - ${EXT_PORT}:${EXT_PORT}
-      - ${EXT_PORT}:${EXT_PORT}/udp
+      - ${EXT_PORT:-12345}:${EXT_PORT:-12345}
+      - ${EXT_PORT:-12345}:${EXT_PORT:-12345}/udp
     volumes:
       - i2pconfig:/home/i2pd
     restart: unless-stopped
@@ -33,6 +40,8 @@ services:
   i2psnark:
     container_name: i2psnark
     image: ypopovych/i2psnark:latest
+    networks:
+      - tor
     depends_on:
       - i2pdaemon
     volumes:
