@@ -2,9 +2,13 @@ services:
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
+    networks:
+      - tor
     env_file:
       - path: stack.env
         required: true
+    depends_on:
+      - i2pdaemon
     volumes:
       - qbittorrent:/config
       - nfs_qbittorrent:/downloads
