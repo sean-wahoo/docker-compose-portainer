@@ -1,7 +1,13 @@
 volumes:
+  sabnzbd:
   i2pconfig:
   i2psnark:
   qbittorrent:
+  nfs_sabnzbd:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/sabnzbd"
   nfs_qbittorrent:
     driver_opts:
       type: "nfs"

@@ -1,0 +1,13 @@
+services:
+  sabnzbd:
+    image: lscr.io/linuxserver/sabnzbd:latest
+    container_name: sabnzbd
+    env_file:
+      path: stack.env
+      required: true
+    volumes:
+      - sabnzbd:/config
+      - nfs_sabnzbd:/downloads
+    ports:
+      - 8085:8080
+    restart: unless-stopped
