@@ -3,8 +3,8 @@ services:
     image: lscr.io/linuxserver/sabnzbd:latest
     container_name: sabnzbd
     env_file:
-      path: stack.env
-      required: true
+      - path: stack.env
+        required: true
     volumes:
       - sabnzbd:/config
       - nfs_sabnzbd:/downloads
