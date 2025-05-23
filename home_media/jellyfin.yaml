@@ -12,6 +12,8 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     volumes:
+      - /usr/local/bin/rffmpeg:/usr/local/bin/ffmpeg
+      - /usr/local/bin/rffmpeg:/usr/local/bin/ffmprobe
       - /docker-data/jellyfin/config:/config
       - /docker-data/jellyfin/cache:/cache
       - nfs_music:/music
