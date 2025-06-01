@@ -20,7 +20,7 @@ x-common:
 include:
   - panel.yaml
   - database.yaml
-  # - wings.yaml
+  - wings.yaml
   - cache.yaml
 
 networks:
