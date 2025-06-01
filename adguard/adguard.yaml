@@ -3,8 +3,8 @@ services:
   adguard:
     image: adguard/adguardhome
     container_name: "adguardhome"
-    networks:
-      - traefik
+    # networks:
+    #   - traefik
     volumes:
       - /docker-data/adguard/workdir:/opt/adguardhome/work
       - /docker-data/adguard/confdir:/opt/adguardhome/conf
