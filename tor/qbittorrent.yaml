@@ -13,7 +13,7 @@ services:
       - qbittorrent:/config
       - nfs_qbittorrent:/downloads
     ports:
-      - 8080:8080
+      # - 8080:8080
       - 6881:6881
       - 6881:6881/udp
     restart: unless-stopped

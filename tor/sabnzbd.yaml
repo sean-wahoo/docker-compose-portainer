@@ -9,5 +9,5 @@ services:
       - sabnzbd:/config
       - nfs_sabnzbd:/downloads
     ports:
-      - 8085:8080
+      - 8085:8085
     restart: unless-stopped
