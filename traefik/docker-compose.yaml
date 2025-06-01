@@ -1,0 +1,7 @@
+version: "3.8"
+include:
+  - traefik.yaml
+
+networks:
+  traefik:
+    external: false
