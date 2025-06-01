@@ -2,5 +2,6 @@ include:
   - adguard.yaml
 
 networks:
-  traefik_traefik:
+  traefik:
+    name: traefik
     external: true

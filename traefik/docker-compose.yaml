@@ -6,4 +6,4 @@ volumes:
     external: false
 networks:
   traefik:
-    external: false
+    name: traefik
