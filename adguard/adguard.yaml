@@ -9,7 +9,7 @@ services:
       - /docker-data/adguard/workdir:/opt/adguardhome/work
       - /docker-data/adguard/confdir:/opt/adguardhome/conf
     ports:
-      - "5353:53"
+      - "53:53"
       - "53:53/udp"
       - "67:67/udp"
       - "68:68/udp"
