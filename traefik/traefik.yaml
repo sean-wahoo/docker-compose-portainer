@@ -40,7 +40,7 @@ services:
       - "traefik.http.routers.traefik.entrypoints=websecure"
       - "traefik.http.routers.traefik.service=api@internal"
       # - "traefik.http.routers.traefik.service.port=8080"
-      # - "traefik.http.routers.traefik.tls.certresolver=myresolver"
+      - "traefik.http.routers.traefik.tls.certresolver=myresolver"
       # - "traefik.http.services.traefik.tls.certresolver=myresolver"
       # - "traefik.http.routers.traefik.tls.domains[0].main=seanreichel.com"
       # - "traefik.http.routers.traefik.tls.domains[0].sans=*.seanreichel.com"
