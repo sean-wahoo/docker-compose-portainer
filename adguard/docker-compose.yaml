@@ -1,0 +1,6 @@
+include:
+  - adguard.yaml
+
+networks:
+  traefik:
+    external: false
