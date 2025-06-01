@@ -1,0 +1,34 @@
+version: "3.8"
+# This section declares the basic config of all of your Containers that are
+# declared below as "services"
+x-common:
+  database:
+    &db-environment
+    # You don't need to change these because it will not be exposed to the public.
+    MYSQL_PASSWORD: &db-password "CHANGE_ME"
+    MYSQL_ROOT_PASSWORD: "CHANGE_ME_TOO"
+  panel:
+    &panel-environment
+    #This is the URL that your panel will be on after being reverse proxied.
+    # set this to "https://yoursubdomain.yourdomain.yourdomainstld"
+    APP_URL: "https://subdomain.domain.tld"
+    # A list of valid timezones can be found here:
+    # http://php.net/manual/en/timezones.php
+    APP_TIMEZONE: "America/New_York"
+    APP_SERVICE_AUTHOR: "youremail@gmail.com"
+
+include:
+  - panel.yaml
+  - database.yaml
+  # - wings.yaml
+  - cache.yaml
+
+networks:
+  ptero0:
+    name: ptero0
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "192.55.0.0/16"
+    driver_opts:
+      com.docker.network.bridge.name: ptero0

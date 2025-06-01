@@ -1,0 +1,6 @@
+---
+# It's a CACHE database. Not much else to explain.
+services:
+  cache:
+    image: redis:alpine
+    restart: always

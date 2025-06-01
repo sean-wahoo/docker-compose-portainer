@@ -1,0 +1,37 @@
+---
+# Now the fun part. Your actual panel.
+services:
+  panel:
+    image: ghcr.io/pterodactyl/panel:latest
+    restart: always
+    # For NGINX Reverse Proxy, I will be using these ports for simplicity.
+    ports:
+      - "802:80"
+      - "4432:443"
+    # Links these containers together in a docker network.
+    links:
+      - database
+      - cache
+    # This is where docker will bind certain parts of container to your actual
+    # host OS. These don't really matter that much.
+    volumes:
+      - "/opt/pterodactyl/panel/appvar/:/app/var/"
+      - "/opt/pterodactyl/panel/nginx/:/etc/nginx/http.d/"
+      - "/opt/pterodactyl/panel/logs/:/app/storage/logs"
+    # Sets the config stuff
+    environment:
+      # <<: [*panel-environment]
+      #This is the URL that your panel will be on after being reverse proxied.
+      # set this to "https://yoursubdomain.yourdomain.yourdomainstld"
+      APP_URL: "https://subdomain.domain.tld"
+      APP_TIMEZONE: "America/New_York"
+      APP_SERVICE_AUTHOR: "moneyman4949yahoo@gmail.com@gmail.com"
+      DB_PASSWORD: "BULLSHIT_HEHE"
+      APP_ENV: "production"
+      APP_ENVIRONMENT_ONLY: "false"
+      CACHE_DRIVER: "redis"
+      SESSION_DRIVER: "redis"
+      QUEUE_DRIVER: "redis"
+      REDIS_HOST: "cache"
+      DB_HOST: "database"
+      DB_PORT: "3306"

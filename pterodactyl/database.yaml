@@ -1,0 +1,15 @@
+---
+# It's a database. Not much else to explain.
+services:
+  database:
+    image: mariadb:10.5
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - "/opt/pterodactyl/panel/database:/var/lib/mysql"
+    environment:
+      # <<: *db-environment
+      MYSQL_DATABASE: "panel"
+      MYSQL_USER: "pterodactyl"
+      MYSQL_PASSWORD: "BULLSHIT_HEHE"
+      MYSQL_ROOT_PASSWORD: "YOUR_MOM_:)"
