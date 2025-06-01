@@ -2,6 +2,10 @@ version: "3.8"
 include:
   - traefik.yaml
 
+
+volumes:
+  traefik_letsencrypt:
+    external: false
 networks:
   traefik:
     external: false
