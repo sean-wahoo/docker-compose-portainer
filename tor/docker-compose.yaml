@@ -1,4 +1,7 @@
 networks:
+  traefik:
+    name: traefik
+    external: true
   tor:
     ipam:
       driver: default

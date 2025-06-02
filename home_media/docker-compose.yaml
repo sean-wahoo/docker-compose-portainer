@@ -6,3 +6,7 @@ include:
   - ./radarr.yaml
   - ./sonarr.yaml
   - ./flaresolverr.yaml
+networks:
+  traefik:
+    name: traefik
+    external: true

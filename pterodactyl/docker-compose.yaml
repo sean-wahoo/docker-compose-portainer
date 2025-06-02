@@ -24,6 +24,9 @@ include:
   - cache.yaml
 
 networks:
+  traefik:
+    name: traefik
+    external: true
   ptero0:
     name: ptero0
     driver: bridge
