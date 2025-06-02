@@ -4,9 +4,9 @@ services:
     container_name: jellyfin
     env_file:
       - stack.env
-    # network_mode: 'host'
-    networks:
-      - traefik
+    network_mode: 'host'
+    # networks:
+    #   - traefik
     restart: 'unless-stopped'
     user: ${PUID}:${PGID}
     # ports: 
