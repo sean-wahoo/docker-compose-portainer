@@ -1,10 +1,12 @@
 providers:
   file:
-    filename: /etc/traefik/file_provider.yaml
+    directory: /etc/traefik
+    watch: true
   docker:
     endpoint: unix:///var/run/docker.sock
     exposedByDefault: false
     network: traefik
+    defaultRule: "Host(`{{ .Name }}.seanreichel.com`)"
 
 certificatesResolvers:
   myresolver:
