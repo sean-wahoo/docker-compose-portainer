@@ -3,8 +3,10 @@
 services:
   database:
     image: mariadb:10.5
-    restart: always
+    restart: unless-stopped
     command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - docker-pt
     volumes:
       - "/opt/pterodactyl/panel/database:/var/lib/mysql"
     environment:

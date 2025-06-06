@@ -3,4 +3,6 @@
 services:
   cache:
     image: redis:alpine
-    restart: always
+    networks:
+      - docker-pt
+    restart: unless-stopped

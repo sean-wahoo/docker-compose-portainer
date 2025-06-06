@@ -24,6 +24,9 @@ include:
   - cache.yaml
 
 networks:
+  docker-pt:
+    name: docker-pt
+    external: false
   traefik:
     name: traefik
     external: true

@@ -4,8 +4,9 @@
 services:
   wings:
     image: ghcr.io/pterodactyl/wings:latest
-    restart: always
+    restart: unless-stopped
     networks:
+      - docker-pt
       - ptero0
     # These are the ports exposed by Wings, I don't recommend changing them.
     ports:
