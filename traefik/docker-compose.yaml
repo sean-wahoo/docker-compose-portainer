@@ -72,7 +72,7 @@ configs:
           pt-cors:
             headers:
               customResponseHeaders:
-                Access-Control-Allow-Origin: https://pt-node-000.seanreichel.com/
+                Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
           pt-nodes:
             chain:
               middlewares:
