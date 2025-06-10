@@ -9,7 +9,7 @@ services:
     command:
       - "--log.level=TRACE"
       - "--api.insecure=true"
-      - "--configFile=/etc/traefik/traefik.yml"
+      # - "--configFile=/etc/traefik/traefik.yml"
       # - "--providers.docker=true"
       # - "--providers.docker.endpoint=unix:///var/run/docker.sock"
       # - "--providers.docker.exposedbydefault=false"
