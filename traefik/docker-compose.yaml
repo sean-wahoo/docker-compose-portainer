@@ -44,9 +44,9 @@ configs:
                 scheme: https
         websecure:
           address: ":443"
-          middlewares:
-            - default-headers
           http:
+            middlewares:
+              - default-headers
             tls:
               domains:
                 - main: "seanreichel.com"
