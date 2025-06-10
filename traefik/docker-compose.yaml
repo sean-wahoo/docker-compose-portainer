@@ -77,6 +77,11 @@ configs:
   file_provider.yaml:
     content: |
       http:
+        middlewares:
+          pt-cors:
+            headers:
+              customResponseHeaders:
+                Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
         services:
           pt-node-000-svc:
             loadBalancer:
