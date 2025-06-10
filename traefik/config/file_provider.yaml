@@ -1,13 +1,13 @@
-# http:
-services:
-  pt-node-000-svc:
-    loadBalancer:
-      servers:
-        - 10.69.2.212:50000
-routers:
-  pt-node-000:
-    entryPoints: websecure
-    rule: "Host('pt-node-000.seanreichel.com')"
-    service: pt-node-000-svc
-    tls:
-      certResolver: "myresolver"
+http:
+  services:
+    pt-node-000-svc:
+      loadBalancer:
+        servers:
+          - 10.69.2.212:50000
+  routers:
+    pt-node-000:
+      entryPoints: websecure
+      rule: "Host('pt-node-000.seanreichel.com')"
+      service: pt-node-000-svc
+      tls:
+        certResolver: "myresolver"
