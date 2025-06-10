@@ -36,8 +36,8 @@ services:
       - "443:443"
       - "8080:8080"
     volumes:
-      - "./config/config.yaml:/etc/traefik/traefik.yml"
-      - "./config/file_provider.yaml:/providers/file_provider.yaml"
+      - "${PWD}/config/config.yaml:/etc/traefik/traefik.yml"
+      - "${PWD}/config/file_provider.yaml:/providers/file_provider.yaml"
       # - "./config.yaml:/etc/traefik/traefik.yml"
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
