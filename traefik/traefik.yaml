@@ -6,31 +6,6 @@ services:
       - stack.env
     networks:
       - traefik
-    command:
-      # - "--log.level=TRACE"
-      # - "--api.insecure=true"
-      # - "--file"
-      # - "--configFile=/etc/traefik/traefik.yml"
-      # - "--providers.file=true"
-      # - "--providers.file.directory=/providers"
-      # - "--providers.file.watch=true"
-      # - "--providers.docker=true"
-      # - "--providers.docker.endpoint=unix:///var/run/docker.sock"
-      # - "--providers.docker.exposedbydefault=false"
-      # - "--providers.docker.network=traefik"
-      # - "--entryPoints.web.address=:80"
-      # - "--entryPoints.web.http.redirections.entryPoint.to=websecure"
-      # - "--entryPoints.web.http.redirections.entryPoint.scheme=https"
-      # - "--entryPoints.websecure.address=:443"
-      # - "--entryPoints.websecure.http.tls=true"
-      # - "--entryPoints.websecure.http.tls.domains[0].main=seanreichel.com"
-      # - "--entryPoints.websecure.http.tls.domains[0].sans=*.seanreichel.com"
-      # - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
-      # - "--certificatesresolvers.myresolver.acme.caserver=https://acme-v02.api.letsencrypt.org/directory"
-      # - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
-      # - "--certificatesresolvers.myresolver.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53"
-      # - "--certificatesresolvers.myresolver.acme.email=sean.p.reichel@gmail.com"
-      # - "--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json"
     ports:
       - "80:80"
       - "443:443"
@@ -41,26 +16,11 @@ services:
       - source: file_provider.yaml
         target: /providers/file_provider.yaml
     volumes:
-      # - "./traefik/config/config.yaml:/etc/traefik/traefik.yml"
-      # - "./traefik/config/file_provider.yaml:/providers/file_provider.yaml"
-      # - "./config.yaml:/etc/traefik/traefik.yml"
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
-      # - type: bind
-      #   source: ./traefik/config/config.yaml
-      #   target: /etc/traefik/traefik.yml
-      # - type: bind
-      #   source: ./traefik/config/file_provider.yaml
-      #   target: /providers/file_provider.yaml
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.traefik.rule=Host(`traefik.seanreichel.com`)"
       - "traefik.http.routers.traefik.entrypoints=websecure"
       - "traefik.http.routers.traefik.service=api@internal"
-      # - "traefik.http.routers.traefik.service.port=8080"
       - "traefik.http.routers.traefik.tls.certresolver=myresolver"
-      # - "traefik.http.services.traefik.tls.certresolver=myresolver"
-      # - "traefik.http.routers.traefik.tls.domains[0].main=seanreichel.com"
-      # - "traefik.http.routers.traefik.tls.domains[0].sans=*.seanreichel.com"
-      # - "traefik.http.middlewares.traefik-redirect.redirectscheme.scheme=https"
-      # - "traefik.http.middlewares.traefik-redirect.redirectscheme.permanent=true"

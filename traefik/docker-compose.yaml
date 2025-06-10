@@ -44,11 +44,26 @@ configs:
                 scheme: https
         websecure:
           address: ":443"
+          middlewares:
+            - default-headers
           http:
             tls:
               domains:
                 - main: "seanreichel.com"
                   sans: "*.seanreichel.com"
+      middlewares:
+        default-headers:
+          headers:
+            frameDeny: true
+            browserXssFilter: true
+            contentTypeNosniff: true
+            forceSTSHeader: true
+            stsIncludeSubdomains: true
+            stsPreload: true
+            stsSeconds: 15552000
+            customFrameOptionsValue: SAMEORIGIN
+            customRequestHeaders:
+              X-Forwarded-Proto: https
   file_provider.yaml:
     content: |
       http:
@@ -62,5 +77,7 @@ configs:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
+            middlewares:
+              - default-headers
             tls:
               certResolver: "myresolver"
