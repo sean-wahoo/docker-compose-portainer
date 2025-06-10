@@ -7,8 +7,8 @@ services:
     networks:
       - traefik
     command:
-      - "--log.level=TRACE"
-      - "--api.insecure=true"
+      # - "--log.level=TRACE"
+      # - "--api.insecure=true"
       # - "--file"
       # - "--configFile=/etc/traefik/traefik.yml"
       # - "--providers.file=true"

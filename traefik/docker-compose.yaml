@@ -10,6 +10,10 @@ networks:
 configs:
   traefik.yml:
     content: |
+      log:
+        level: TRACE
+      api:
+        insecure: true
       providers:
         file:
           directory: /providers
@@ -56,7 +60,7 @@ configs:
         routers:
           pt-node-000:
             entryPoints: websecure
-            rule: "Host('pt-node-000.seanreichel.com')"
+            rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
             tls:
               certResolver: "myresolver"
