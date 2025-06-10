@@ -72,7 +72,7 @@ configs:
           pt-cors:
             headers:
               customResponseHeaders:
-                Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
+                Access-Control-Allow-Origin: https://pt-node-000.seanreichel.com/
           pt-nodes:
             chain:
               middlewares:
@@ -89,6 +89,6 @@ configs:
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
             middlewares:
-              - default-headers
+              - pt-nodes
             tls:
               certResolver: "myresolver"

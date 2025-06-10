@@ -39,5 +39,5 @@ services:
       - "traefik.http.routers.traefik.rule=Host(`traefik.seanreichel.com`)"
       - "traefik.http.routers.traefik.entrypoints=websecure"
       - "traefik.http.routers.traefik.service=api@internal"
-      - "traefik.http.routers.traefik.middlewares=pt-nodes"
+      - "traefik.http.routers.traefik.middlewares=default-headers"
       - "traefik.http.routers.traefik.tls.certresolver=myresolver"
