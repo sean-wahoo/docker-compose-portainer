@@ -6,7 +6,7 @@ providers:
     endpoint: unix:///var/run/docker.sock
     exposedByDefault: false
     network: traefik
-    defaultRule: "Host(`{{ .Name }}.seanreichel.com`)"
+    # defaultRule: "Host(`{{ .Name }}.seanreichel.com`)"
 
 certificatesResolvers:
   myresolver:

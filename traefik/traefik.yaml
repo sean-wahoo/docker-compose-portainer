@@ -31,7 +31,7 @@ services:
       - "443:443"
       - "8080:8080"
     volumes:
-      - ".:/etc/traefik/"
+      - "./config:/etc/traefik/"
       # - "./config.yaml:/etc/traefik/traefik.yml"
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
