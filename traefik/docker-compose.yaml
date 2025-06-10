@@ -71,7 +71,7 @@ configs:
           pt-node-000-svc:
             loadBalancer:
               servers:
-                - 10.69.2.212:50000
+                - 10.69.2.227:50000
         routers:
           pt-node-000:
             entryPoints: websecure
