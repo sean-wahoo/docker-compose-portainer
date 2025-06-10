@@ -64,6 +64,11 @@ configs:
             customFrameOptionsValue: SAMEORIGIN
             customRequestHeaders:
               X-Forwarded-Proto: https
+        pt-cors:
+          headers:
+            customResponseHeaders:
+              Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
+
   file_provider.yaml:
     content: |
       http:
@@ -79,5 +84,6 @@ configs:
             service: pt-node-000-svc
             middlewares:
               - default-headers
+              - pt-cors
             tls:
               certResolver: "myresolver"
