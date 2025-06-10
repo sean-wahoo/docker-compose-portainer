@@ -51,37 +51,33 @@ configs:
               domains:
                 - main: "seanreichel.com"
                   sans: "*.seanreichel.com"
-      middlewares:
-        default-headers:
-          headers:
-            frameDeny: true
-            browserXssFilter: true
-            contentTypeNosniff: true
-            forceSTSHeader: true
-            stsIncludeSubdomains: true
-            stsPreload: true
-            stsSeconds: 15552000
-            customFrameOptionsValue: SAMEORIGIN
-            customRequestHeaders:
-              X-Forwarded-Proto: https
-        pt-cors:
-          headers:
-            customResponseHeaders:
-              Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
-        pt-nodes:
-          chain:
-            middlewares:
-              - default-headers
-              - pt-cors
+      
 
   file_provider.yaml:
     content: |
       http:
         middlewares:
+          default-headers:
+            headers:
+              frameDeny: true
+              browserXssFilter: true
+              contentTypeNosniff: true
+              forceSTSHeader: true
+              stsIncludeSubdomains: true
+              stsPreload: true
+              stsSeconds: 15552000
+              customFrameOptionsValue: SAMEORIGIN
+              customRequestHeaders:
+                X-Forwarded-Proto: https
           pt-cors:
             headers:
               customResponseHeaders:
                 Access-Control-Allow-Origin: https://pterodactyl.seanreichel.com/
+          pt-nodes:
+            chain:
+              middlewares:
+                - default-headers
+                - pt-cors
         services:
           pt-node-000-svc:
             loadBalancer:
