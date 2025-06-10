@@ -32,7 +32,7 @@ services:
       - "8080:8080"
     volumes:
       - "./file_provider.yaml:/etc/traefik/file_provider.yaml"
-      - "./config.yaml:./traefik.yml"
+      - "./config.yaml:/etc/traefik/traefik.yml"
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
     labels:
