@@ -69,6 +69,15 @@ configs:
               customFrameOptionsValue: SAMEORIGIN
               customRequestHeaders:
                 X-Forwarded-Proto: https
+          pt-cors:
+            headers:
+              customResponseHeaders:
+                Access-Control-Allow-Origin: https://pt-node-000.seanreichel.com/
+          pt-nodes:
+            chain:
+              middlewares:
+                - default-headers
+                - pt-cors
         services:
           pt-node-000-svc:
             loadBalancer:
@@ -80,6 +89,6 @@ configs:
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
             middlewares:
-              - default-headers
+              - pt-nodes
             tls:
               certResolver: "myresolver"
