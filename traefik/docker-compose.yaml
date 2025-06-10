@@ -89,6 +89,6 @@ configs:
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
             middlewares:
-              - pt-nodes
+              - default-headers
             tls:
               certResolver: "myresolver"
