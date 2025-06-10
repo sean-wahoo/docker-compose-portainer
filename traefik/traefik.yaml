@@ -32,9 +32,12 @@ services:
       - "traefik.http.middlewares.default-headers.headers.customframeoptionsvalue=SAMEORIGIN"
       - "traefik.http.middlewares.default-headers.headers.customRequestHeaders.x-forwarded-proto=https"
   
+      - "traefik.http.middlewares.pt-cors.headers.customResponseHeaders.Access-Control-Allow-Origin=https://pt-node-000.seanreichel.com/"
+
+      - "traefik.http.middlewares.pt-nodes.chain.middlewares=default-headers,pt-cors"
 
       - "traefik.http.routers.traefik.rule=Host(`traefik.seanreichel.com`)"
       - "traefik.http.routers.traefik.entrypoints=websecure"
       - "traefik.http.routers.traefik.service=api@internal"
-      - "traefik.http.routers.traefik.middlewares=default-headers"
+      - "traefik.http.routers.traefik.middlewares=pt-nodes"
       - "traefik.http.routers.traefik.tls.certresolver=myresolver"
