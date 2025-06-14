@@ -71,8 +71,9 @@ configs:
                 X-Forwarded-Proto: https
           pt-cors:
             headers:
-              customResponseHeaders:
-                accessControlAllowOriginList: *
+              accessControlAllowOriginList: *
+              # customResponseHeaders:
+              #   accessControlAllowOriginList: *
           pt-nodes:
             chain:
               middlewares:
