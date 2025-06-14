@@ -72,7 +72,7 @@ configs:
           pt-cors:
             headers:
               accessControlAllowOriginList: "*"
-              accessControlAllowHeaderList: "*"
+              accessControlAllowHeaders: "*"
           pt-nodes:
             chain:
               middlewares:
