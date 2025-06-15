@@ -90,5 +90,3 @@ configs:
             service: pt-node-000-svc
             middlewares:
               - pt-cors
-            tls:
-              certResolver: "myresolver"
