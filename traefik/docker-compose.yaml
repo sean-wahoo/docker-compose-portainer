@@ -36,7 +36,7 @@ configs:
 
       entryPoints:
         pt-node:
-          address: ":8080"
+          address: ":8443"
           http:
             middlewares:
               - default-headers
