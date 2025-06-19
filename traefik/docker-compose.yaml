@@ -35,6 +35,11 @@ configs:
                 - 1.0.0.1:53
 
       entryPoints:
+        pt-node:
+          address: ":8080"
+          http:
+            middlewares:
+              - default-headers
         web:
           address: ":80"
           http:
@@ -42,11 +47,6 @@ configs:
               entryPoint:
                 to: websecure
                 scheme: https
-        websecure_notls:
-          address: ":443"
-          http:
-            middlewares:
-              - default-headers
         websecure:
           address: ":443"
           http:
@@ -99,6 +99,6 @@ configs:
               - default-headers
 
           pt-node-000:
-            entryPoints: websecure_notls
+            entryPoints: pt-node
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
