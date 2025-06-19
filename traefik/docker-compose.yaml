@@ -84,9 +84,20 @@ configs:
               servers:
                 - 10.69.2.227:443
         routers:
+          traefik:
+            entryPoints: websecure
+            rule: "Host(`traefik.seanreichel.com`)"
+            service: api@internal
+            tls:
+              certresolver: myresolver
+            middlewares:
+              - default-headers
+
           pt-node-000:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
+            tls:
+              certresolver: myresolver
             middlewares:
               - pt-cors
