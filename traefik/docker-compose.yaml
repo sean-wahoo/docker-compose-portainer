@@ -87,7 +87,7 @@ configs:
           pt-node-000-svc:
             loadBalancer:
               servers:
-                - https://10.69.2.227:443
+                - http://10.69.2.227:8080
         routers:
           traefik:
             entryPoints: websecure
@@ -102,3 +102,5 @@ configs:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
+            tls:
+              certresolver: myresolver
