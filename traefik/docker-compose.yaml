@@ -42,6 +42,11 @@ configs:
               entryPoint:
                 to: websecure
                 scheme: https
+        websecure_notls:
+          address: ":443"
+          http:
+            middlewares:
+              - default-headers
         websecure:
           address: ":443"
           http:
@@ -94,8 +99,6 @@ configs:
               - default-headers
 
           pt-node-000:
-            entryPoints: websecure
+            entryPoints: websecure_notls
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
-            middlewares:
-              - pt-cors
