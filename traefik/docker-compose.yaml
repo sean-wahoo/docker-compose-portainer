@@ -99,6 +99,6 @@ configs:
               - default-headers
 
           pt-node-000:
-            entryPoints: pt-node
+            entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
