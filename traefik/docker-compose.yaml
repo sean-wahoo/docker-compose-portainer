@@ -82,7 +82,7 @@ configs:
           pt-node-000-svc:
             loadBalancer:
               servers:
-                - 10.69.2.227:443
+                - http://10.69.2.227:443
         routers:
           traefik:
             entryPoints: websecure
