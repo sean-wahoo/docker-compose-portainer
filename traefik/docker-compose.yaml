@@ -71,7 +71,7 @@ configs:
                 X-Forwarded-Proto: https
           pt-cors:
             headers:
-              accessControlAllowOriginList: "https://pterodactyl.seanreichel.com"
+              accessControlAllowOriginList: "*"
               accessControlAllowHeaders: "Authorization"
           pt-nodes:
             chain:
