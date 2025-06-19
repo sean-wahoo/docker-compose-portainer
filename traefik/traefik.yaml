@@ -20,3 +20,14 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock"
     labels:
       - "traefik.enable=true"
+
+      # middlewares
+      - "traefik.http.middlewares.default-headers.headers.framedeny=true"
+      - "traefik.http.middlewares.default-headers.headers.browserxssfilter=true"
+      - "traefik.http.middlewares.default-headers.headers.contenttypenosniff=true"
+      - "traefik.http.middlewares.default-headers.headers.forcestsheader=true"
+      - "traefik.http.middlewares.default-headers.headers.stsincludesubdomains=true"
+      - "traefik.http.middlewares.default-headers.headers.stspreload=true"
+      - "traefik.http.middlewares.default-headers.headers.stsseconds=15552000"
+      - "traefik.http.middlewares.default-headers.headers.customframeoptionsvalue=SAMEORIGIN"
+      - "traefik.http.middlewares.default-headers.headers.customRequestHeaders.x-forwarded-proto=https"
