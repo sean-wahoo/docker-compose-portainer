@@ -87,7 +87,16 @@ configs:
                 - default-headers
                 - pt-cors
         services:
-          proxmox-svc:
+          proxmox-sachiel-svc:
+            loadBalancer:
+              passHostHeader: true
+              healthCheck:
+                path: "/#v1:0:18:4:::::::"
+                interval: "10s"
+                timeout: "3s"
+              servers:
+                - url: https://10.69.1.20:8006
+          proxmox-shamshel-svc:
             loadBalancer:
               passHostHeader: true
               healthCheck:
@@ -96,7 +105,6 @@ configs:
                 timeout: "3s"
               servers:
                 - url: https://10.69.2.20:8006
-                  
           pt-node-000-svc:
             loadBalancer:
               servers:
@@ -110,14 +118,23 @@ configs:
               certresolver: myresolver
             middlewares:
               - default-headers
-          proxmox:
+          proxmox-sachiel:
             entryPoints: websecure
-            rule: "Host(`proxmox.seanreichel.com`)"
-            service: proxmox-svc
+            rule: "Host(`proxmox.seanreichel.com`) && PathPrefix(`/sachiel/`)"
+            service: proxmox-sachiel-svc
             tls: 
               certresolver: myresolver
             middlewares:
               - default-headers
+          proxmox-shamshel:
+            entryPoints: websecure
+            rule: "Host(`proxmox.seanreichel.com`) && PathPrefix(`/shamshel/`)"
+            service: proxmox-shamshel-svc
+            tls: 
+              certresolver: myresolver
+            middlewares:
+              - default-headers
+
           pt-node-000:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
