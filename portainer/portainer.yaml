@@ -4,6 +4,7 @@ services:
     image: portainer/portainer_ce:lts
     ports:
       - 8000:8000
+      - 9443:9443
     networks:
       - traefik
     restart: unless-stopped
