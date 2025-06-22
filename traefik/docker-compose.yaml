@@ -84,10 +84,6 @@ configs:
                 - default-headers
                 - pt-cors
         services:
-          portainer:
-            loadBalancer:
-              servers:
-                https://10.69.2.248:9443
           pt-node-000-svc:
             loadBalancer:
               servers:
@@ -101,15 +97,6 @@ configs:
               certresolver: myresolver
             middlewares:
               - default-headers
-          portainer:
-            entryPoints: websecure
-            rule: "Host(`portainer.seanreichel.com`)"
-            service: portainer
-            tls:
-              certresolver: myresolver
-            middlewares:
-              - default-headers
-
           pt-node-000:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
