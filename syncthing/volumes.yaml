@@ -2,5 +2,5 @@ volumes:
   nfs_syncthing:
     driver_opts:
       type: "nfs"
-      o: "addr=10.69.1.10,nolock,nfsvers4,rw"
+      o: "addr=10.69.1.10,nolock,nfsvers=4,rw"
       device: ":/mnt/filestorage/syncthing"
