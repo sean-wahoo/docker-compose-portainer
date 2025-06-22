@@ -23,6 +23,9 @@ configs:
           exposedByDefault: false
           network: traefik
 
+      serversTransport:
+        insecureSkipVerify: true 
+
       certificatesResolvers:
         myresolver:
           acme:
