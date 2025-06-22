@@ -1,0 +1,9 @@
+volumes:
+  portainer_data:
+
+networks:
+  traefik:
+    external: true
+
+include:
+  - portainer.yaml
