@@ -1,7 +1,7 @@
 services:
   portainer:
     container_name: portainer
-    image: portainer/portainer_ce:lts
+    image: portainer/portainer-ce:lts
     ports:
       - 8000:8000
       - 9443:9443
