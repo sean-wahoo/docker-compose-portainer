@@ -111,8 +111,8 @@ configs:
             entryPoints: websecure
             rule: "Host(`proxmox.seanreichel.com`)"
             service: proxmox-svc
-            tls:
-              certresolver: myresolver
+            # tls:
+            #   certresolver: myresolver
             middlewares:
               - default-headers
           pt-node-000:
