@@ -6,6 +6,8 @@ services:
     container_name: mc-server-bmc4
     volumes:
       - bmc4-server:/data
+    env_file:
+      - stack.env
     environment: 
       SERVER_NAME: bmc4
       LEVEL: bmc4_level
