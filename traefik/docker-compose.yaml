@@ -120,7 +120,7 @@ configs:
               - default-headers
           proxmox-sachiel:
             entryPoints: websecure
-            rule: "Host(`proxmox.seanreichel.com`) && PathPrefix(`/sachiel/`)"
+            rule: "Host(`sachiel.seanreichel.com`) && PathPrefix(`/sachiel/`)"
             service: proxmox-sachiel-svc
             tls: 
               certresolver: myresolver
@@ -128,7 +128,7 @@ configs:
               - default-headers
           proxmox-shamshel:
             entryPoints: websecure
-            rule: "Host(`proxmox.seanreichel.com`) && PathPrefix(`/shamshel/`)"
+            rule: "Host(`shamshel.seanreichel.com`)"
             service: proxmox-shamshel-svc
             tls: 
               certresolver: myresolver
