@@ -87,7 +87,6 @@ configs:
           proxmox-svc:
             loadBalancer:
               servers:
-                - https://10.69.1.20:8006
                 - https://10.69.2.20:8006
           pt-node-000-svc:
             loadBalancer:
