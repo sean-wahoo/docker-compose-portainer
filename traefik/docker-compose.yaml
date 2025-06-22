@@ -129,7 +129,7 @@ configs:
               - default-headers
           proxmox-sachiel:
             entryPoints: websecure
-            rule: "Host(`sachiel.seanreichel.com`) && PathPrefix(`/sachiel/`)"
+            rule: "Host(`sachiel.seanreichel.com`)"
             service: proxmox-sachiel-svc
             tls: 
               certresolver: myresolver
@@ -149,13 +149,18 @@ configs:
             service: truenas-svc
             middlewares:
               - default-headers
+            tls: 
+              certresolver: myresolver
+
           homeassistant:
             entryPoints: websecure
             rule: "Host(`ha.seanreichel.com`)"
             service: homeassistant-svc
             middlewares:
               - default-headers
-          
+            tls: 
+              certresolver: myresolver
+
           pt-node-000:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
