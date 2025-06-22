@@ -108,7 +108,7 @@ configs:
           truenas-svc:
             loadBalancer:
               servers:
-                - url: https://10.69.1.10:444
+                - url: http://10.69.1.10:81
           homeassistant-svc:
             loadBalancer:
               servers:
