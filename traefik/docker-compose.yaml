@@ -95,7 +95,7 @@ configs:
                 interval: "10s"
                 timeout: "3s"
               servers:
-                - https://10.69.2.20:8006
+                - url: https://10.69.2.20:8006
                   
           pt-node-000-svc:
             loadBalancer:
