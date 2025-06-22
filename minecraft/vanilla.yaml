@@ -1,0 +1,12 @@
+services:
+  vanilla:
+    extends:
+      file: base.yaml
+      service: mc-server-base
+    container_name: mc-server-vanilla
+    volumes:
+      - vanilla-server:/data
+    environment: 
+      SERVER_NAME: vanilla
+      VERSION: latest
+      LEVEL: vanilla_level

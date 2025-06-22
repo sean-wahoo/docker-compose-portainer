@@ -1,0 +1,14 @@
+services:
+  bmc4:
+    extends:
+      file: base.yaml
+      service: mc-server-base
+    container_name: mc-server-bmc4
+    volumes:
+      - bmc4-server:/data
+    environment: 
+      SERVER_NAME: bmc4
+      LEVEL: bmc4_level
+      TYPE: AUTO_CURSEFORGE
+      CF_API_KEY: ${CF_API_KEY}
+      CF_PAGE_URL: "https://www.curseforge.com/minecraft/modpacks/better-mc-forge-bmc4/download/6628107"

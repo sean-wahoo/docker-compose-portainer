@@ -1,0 +1,22 @@
+volumes:
+  vanilla-server:
+    name: vanilla-server-data
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/vanilla-server
+  bmc4-server:
+    name: bmc4-server-data
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/bmc4-server
+  fabric-homestead-server: 
+    name: fabric-homestead-server
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/homestead-fabric-server

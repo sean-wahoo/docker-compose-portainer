@@ -1,0 +1,20 @@
+services:
+  mc-server-base:
+    image: itzg/minecraft-server
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    networks:
+      - mc-server
+    environment:
+      EULA: true
+      MOTD: "my %MODPACK_NAME% ass"
+      ICON: "https://i.pinimg.com/736x/65/80/31/6580319c5292e48ffac9016eaa61f7e1.jpg"
+      VIEW_DISTANCE: 20
+      ALLOW_FLIGHT: true
+      INIT_MEMORY: 2G
+      MAX_MEMORY: 16G
+      USE_AIKAR_FLAGS: true
+      OPS: |
+        moneymanbro
