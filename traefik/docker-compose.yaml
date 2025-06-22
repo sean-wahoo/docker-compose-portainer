@@ -105,6 +105,15 @@ configs:
                 timeout: "3s"
               servers:
                 - url: https://10.69.2.20:8006
+          truenas-svc:
+            loadBalancer:
+              servers:
+                - url: https://10.69.1.10:444
+          homeassistant-svc:
+            loadBalancer:
+              servers:
+                - url: https://10.69.2.233:8123
+
           pt-node-000-svc:
             loadBalancer:
               servers:
@@ -134,7 +143,19 @@ configs:
               certresolver: myresolver
             middlewares:
               - default-headers
-
+          truenas:
+            entryPoints: websecure
+            rule: "Host(`traefik.seanreichel.com`)"
+            service: truenas-svc
+            middlewares:
+              - default-headers
+          homeassistant:
+            entryPoints: websecure
+            rule: "Host(`ha.seanreichel.com`)"
+            service: homeassistant-svc
+            middlewares:
+              - default-headers
+          
           pt-node-000:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
