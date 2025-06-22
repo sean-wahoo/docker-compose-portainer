@@ -92,7 +92,7 @@ configs:
                 interval: "10s"
                 timeout: "3s"
               servers:
-                - url: https://10.69.2.20:8006
+                - https://10.69.2.20:8006
                   
           pt-node-000-svc:
             loadBalancer:
@@ -111,6 +111,7 @@ configs:
             entryPoints: websecure
             rule: "Host(`proxmox.seanreichel.com`)"
             service: proxmox-svc
+            tls: {}
             middlewares:
               - default-headers
           pt-node-000:
