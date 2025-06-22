@@ -145,7 +145,7 @@ configs:
               - default-headers
           truenas:
             entryPoints: websecure
-            rule: "Host(`traefik.seanreichel.com`)"
+            rule: "Host(`truenas.seanreichel.com`)"
             service: truenas-svc
             middlewares:
               - default-headers
