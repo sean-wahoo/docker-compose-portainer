@@ -6,8 +6,8 @@ services:
     # environment:
     #   NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
     configs:
-      source: ngrok_config.yaml
-      target: /ngrok/config.yaml
+      - source: ngrok_config.yaml
+        target: /ngrok/config.yaml
     command:
       - ngrok
       - --config
