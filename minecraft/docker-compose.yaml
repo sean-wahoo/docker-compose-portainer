@@ -5,7 +5,7 @@ networks:
 include:
   - volumes.yaml
   # - vanilla.yaml
-  - bmc4.yaml
+  # - bmc4.yaml
   - ngrok.yaml
 
 configs:
@@ -16,6 +16,6 @@ configs:
         authtoken: 2Bue22FstPlEcAQyVGdGMkO0j4R_7ZpoJDYvNDpLZ2cgSzDBY
       endpoints:
         - name: minecraft-entrypoint
-          url: 3.tcp.ngrok.io:29236
+          url: "tcp://3.tcp.ngrok.io:29236"
           upstream:
-            url: 127.0.0.1:25565
+            url: 25565
