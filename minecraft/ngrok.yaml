@@ -10,5 +10,7 @@ services:
         target: /ngrok/config.yaml
     command:
       - ngrok
+      - start
+      - minecraft-entrypoint
       - --config
       - /ngrok/config.yaml
