@@ -113,7 +113,10 @@ configs:
             loadBalancer:
               servers:
                 - url: http://10.69.2.233:8123
-
+          unifi-svc:
+            loadBalancer:
+              servers:
+                - url: https://10.69.1.1
           pt-node-000-svc:
             loadBalancer:
               servers:
@@ -151,11 +154,18 @@ configs:
               - default-headers
             tls: 
               certresolver: myresolver
-
           homeassistant:
             entryPoints: websecure
             rule: "Host(`ha.seanreichel.com`)"
             service: homeassistant-svc
+            middlewares:
+              - default-headers
+            tls: 
+              certresolver: myresolver
+          unifi:
+            entryPoints: websecure
+            rule: "Host(`ui.seanreichel.com`)"
+            service: unifi-svc
             middlewares:
               - default-headers
             tls: 
