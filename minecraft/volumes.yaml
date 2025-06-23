@@ -20,3 +20,39 @@ volumes:
       type: none
       o: bind
       device: /docker-data/minecraft-server/homestead-fabric-server
+
+  crafty-backups:
+    name: crafty-backups
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/crafty/backups
+  crafty-logs:
+    name: crafty-logs
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/crafty/logs
+  crafty-servers:
+    name: crafty-servers
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/crafty/servers
+  crafty-config:
+    name: crafty-config
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/crafty/config
+  crafty-import:
+    name: crafty-import
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/crafty/imports
