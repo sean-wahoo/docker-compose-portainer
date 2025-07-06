@@ -10,4 +10,4 @@ services:
       SERVER_NAME: vanilla
       VERSION: latest
       LEVEL: vanilla_level_2
-      LEVEL_SEED: "-5512754441690707466"
+      SEED: "-5512754441690707466"
