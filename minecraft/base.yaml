@@ -9,7 +9,7 @@ services:
       - mc-server
     environment:
       EULA: true
-      MOTD: "my %MODPACK_NAME% ass"
+      MOTD: "who up diggin in they butt"
       ICON: "https://i.pinimg.com/736x/65/80/31/6580319c5292e48ffac9016eaa61f7e1.jpg"
       VIEW_DISTANCE: 20
       ALLOW_FLIGHT: true
@@ -18,3 +18,5 @@ services:
       USE_AIKAR_FLAGS: true
       OPS: |
         moneymanbro
+        bestheadchef
+        sukhoi

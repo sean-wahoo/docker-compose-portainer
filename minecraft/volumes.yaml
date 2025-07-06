@@ -13,13 +13,13 @@ volumes:
       type: none
       o: bind
       device: /docker-data/minecraft-server/bmc4-server
-  fabric-homestead-server: 
-    name: fabric-homestead-server
+  homestead-server: 
+    name: homestead-server
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /docker-data/minecraft-server/homestead-fabric-server
+      device: /docker-data/minecraft-server/homestead-server
 
   crafty-backups:
     name: crafty-backups
