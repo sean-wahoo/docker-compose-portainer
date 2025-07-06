@@ -16,7 +16,8 @@ services:
       INIT_MEMORY: 2G
       MAX_MEMORY: 16G
       USE_AIKAR_FLAGS: true
-      OPS: |
+      OPS: &ops |
         moneymanbro
-        bestheadchef
-        sukhoi
+        Mochafawn
+        Sukhoi
+      WHITELIST: *ops
