@@ -13,8 +13,8 @@ services:
       ICON: "https://i.pinimg.com/736x/65/80/31/6580319c5292e48ffac9016eaa61f7e1.jpg"
       VIEW_DISTANCE: 20
       ALLOW_FLIGHT: true
-      INIT_MEMORY: 2G
-      MAX_MEMORY: 16G
+      INIT_MEMORY: 4G
+      MAX_MEMORY: 24G
       USE_AIKAR_FLAGS: true
       OPS: &ops |
         moneymanbro
