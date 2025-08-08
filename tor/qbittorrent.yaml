@@ -4,6 +4,7 @@ services:
     container_name: qbittorrent
     networks:
       - tor
+      - traefik
     env_file:
       - path: stack.env
         required: true
@@ -17,8 +18,6 @@ services:
       - 6881:6881
       - 6881:6881/udp
     restart: unless-stopped
-    networks:
-      - traefik
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.qbittorrent.rule=Host(`qbittorrent.seanreichel.com`)"
