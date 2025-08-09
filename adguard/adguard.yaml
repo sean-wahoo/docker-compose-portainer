@@ -3,6 +3,7 @@ services:
   adguard:
     image: adguard/adguardhome
     container_name: "adguardhome"
+    retsart: unless-stopped
     networks:
       - traefik
     volumes:
