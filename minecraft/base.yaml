@@ -5,7 +5,7 @@ services:
     stdin_open: true
     ports:
       - "25565:25565"
-    retsart: unless-stopped
+    restart: unless-stopped
     networks:
       - mc-server
     environment:

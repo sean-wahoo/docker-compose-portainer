@@ -2,7 +2,7 @@ services:
   traefik:
     image: "traefik:v3.4"
     container_name: "traefik"
-    retsart: unless-stopped
+    restart: unless-stopped
     env_file:
       - stack.env
     networks:
