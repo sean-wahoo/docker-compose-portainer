@@ -1,0 +1,15 @@
+services:
+  mpd:
+    image: tobi312/rpi-mpd:alpine
+    container_name: mpd
+    volumes:
+      - nfs_music:/var/lib/mpd/music:ro
+      - /docker-data/mpd/playlists:/var/lib/mpd/playlists:rw
+      - /docker-data/mpd/data:/var/lib/mpd/data:rw
+
+    ports:
+      - 6600:6600
+    # env_file:
+    #   - stack.env
+    restart: unless-stopped
+
