@@ -12,5 +12,3 @@ networks:
 include: 
   - volumes.yaml
   - i2p.yaml
-  - qbittorrent.yaml
-  - sabnzbd.yaml

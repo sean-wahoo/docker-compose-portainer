@@ -1,0 +1,8 @@
+networks:
+  traefik:
+    name: traefik
+    external: true
+include: 
+  - volumes.yaml
+  - qbittorrent.yaml
+  - sabnzbd.yaml

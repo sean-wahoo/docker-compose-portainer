@@ -8,8 +8,6 @@ services:
     env_file:
       - path: stack.env
         required: true
-    depends_on:
-      - i2pdaemon
     volumes:
       - qbittorrent:/config
       - nfs_qbittorrent:/downloads
