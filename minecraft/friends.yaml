@@ -14,6 +14,6 @@ services:
     environment: 
       SERVER_NAME: friends
       LEVEL: friends_level
-      TYPE: AUTO_CURSEFORGE
-      CF_API_KEY: ${CF_API_KEY}
-      CF_SERVER_MOD: "friends.zip"
+      TYPE: FORGE
+      # CF_API_KEY: ${CF_API_KEY}
+      MODPACK: "/data/friends.zip"
