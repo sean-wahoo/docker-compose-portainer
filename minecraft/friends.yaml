@@ -15,5 +15,7 @@ services:
       SERVER_NAME: friends
       LEVEL: friends_level
       TYPE: FORGE
+      VERSION: "1.18.2"
+      FORGE_VERSION: "40.3.0"
       # CF_API_KEY: ${CF_API_KEY}
       MODPACK: "/data/friends.zip"
