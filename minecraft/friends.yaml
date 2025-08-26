@@ -16,4 +16,4 @@ services:
       LEVEL: friends_level
       TYPE: AUTO_CURSEFORGE
       CF_API_KEY: ${CF_API_KEY}
-      CF_SLUG: "bullsilly"
+      CF_SERVER_MOD: "friends.zip"
