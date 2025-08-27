@@ -15,8 +15,9 @@ services:
       VIEW_DISTANCE: 20
       ALLOW_FLIGHT: true
       INIT_MEMORY: 4G
-      MAX_MEMORY: 24G
+      MAX_MEMORY: 16G
       USE_AIKAR_FLAGS: true
+      USE_MEOWICE_FLAGS: true
       OPS: &ops |
         moneymanbro
         Mochafawn
