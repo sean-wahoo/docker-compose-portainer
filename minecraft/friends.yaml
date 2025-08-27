@@ -14,8 +14,9 @@ services:
     environment: 
       SERVER_NAME: friends
       LEVEL: friends_level
-      TYPE: FORGE
+      TYPE: AUTO_CURSEFORGE
       VERSION: "1.18.2"
       FORGE_VERSION: "40.3.0"
-      # CF_API_KEY: ${CF_API_KEY}
-      GENERIC_PACK: "/data/friends.zip"
+      CF_API_KEY: ${CF_API_KEY}
+      CF_API_SLUG: "bullsilly"
+      CF_MODPACK_ZIP: "friends.zip"
