@@ -8,7 +8,7 @@ include:
   # - vanilla.yaml
   # - bmc4.yaml
   # - homestead.yaml
-  # - ngrok.yaml
+  - ngrok.yaml
 
 configs:
   ngrok_config.yaml:
