@@ -18,4 +18,4 @@ services:
       VERSION: "1.18.2"
       FORGE_VERSION: "40.3.0"
       # CF_API_KEY: ${CF_API_KEY}
-      MODPACK: "/data/friends.zip"
+      GENERIC_PACK: "/data/friends.zip"
