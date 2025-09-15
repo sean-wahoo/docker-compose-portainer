@@ -11,9 +11,9 @@ services:
     ports:
       - 8085:8080
     restart: unless-stopped
-    configs:
-      - source: sabnzbd_config
-        target: /config/sabnzbd.ini
+    # configs:
+    #   - source: sabnzbd_config
+    #     target: /config/sabnzbd.ini
     # command:
     #   - -f
     #   - /config/sabnzbd_config

@@ -1,5 +1,11 @@
 volumes:
   sabnzbd:
+    name: sabnzbd-config
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/sabnzbd
   i2pconfig:
   i2psnark:
   qbittorrent:
