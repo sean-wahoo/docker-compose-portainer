@@ -13,10 +13,10 @@ services:
     restart: unless-stopped
     configs:
       - source: sabnzbd_config
-        target: /config/sabnzbd_config
-    command:
-      - -f
-      - /config/sabnzbd_config
+        target: /config/sabnzbd.ini
+    # command:
+    #   - -f
+    #   - /config/sabnzbd_config
     networks:
       - traefik
     labels:
