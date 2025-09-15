@@ -1,0 +1,22 @@
+services:
+  friends:
+    extends:
+      file: base.yaml
+      service: mc-server-base
+    container_name: mc-server-friends
+    ports:
+      - 25565:25565
+      - 25575:25575
+    volumes:
+      - friends-server:/data
+    env_file:
+      - stack.env
+    environment: 
+      SERVER_NAME: friends
+      LEVEL: friends_level
+      TYPE: AUTO_CURSEFORGE
+      VERSION: "1.18.2"
+      FORGE_VERSION: "40.3.0"
+      CF_API_KEY: ${CF_API_KEY}
+      CF_SLUG: "bullsilly"
+      CF_MODPACK_ZIP: "friends.zip"

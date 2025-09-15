@@ -20,6 +20,13 @@ volumes:
       type: none
       o: bind
       device: /docker-data/minecraft-server/homestead-server
+  friends-server:
+    name: friends-server-data
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/minecraft-server/friends-server
 
   crafty-backups:
     name: crafty-backups

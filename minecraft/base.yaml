@@ -12,11 +12,18 @@ services:
       EULA: true
       MOTD: "who up diggin in they butt"
       ICON: "https://i.pinimg.com/736x/65/80/31/6580319c5292e48ffac9016eaa61f7e1.jpg"
-      VIEW_DISTANCE: 20
+      VIEW_DISTANCE: 12
+      SIMULATION_DISTANCE: 10
       ALLOW_FLIGHT: true
       INIT_MEMORY: 4G
-      MAX_MEMORY: 24G
+      MAX_MEMORY: 16G
+      ENABLE_JMX: true
+      ENABLE_RCON: true
+      RCON_PASSWORD: 'fuckyou'
+      RCON_PORT: 25575
       USE_AIKAR_FLAGS: true
+      CREATE_CONSOLE_IN_PIPE: true
+      USE_MEOWICE_FLAGS: true
       OPS: &ops |
         moneymanbro
         Mochafawn
