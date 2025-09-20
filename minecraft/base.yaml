@@ -16,7 +16,7 @@ services:
       SIMULATION_DISTANCE: 10
       ALLOW_FLIGHT: true
       INIT_MEMORY: 4G
-      MAX_MEMORY: 16G
+      MAX_MEMORY: 12G
       ENABLE_JMX: true
       ENABLE_RCON: true
       RCON_PASSWORD: 'fuckyou'

@@ -17,6 +17,9 @@ services:
       TYPE: AUTO_CURSEFORGE
       VERSION: "1.18.2"
       FORGE_VERSION: "40.3.0"
-      CF_API_KEY: ${CF_API_KEY}
+      # CF_API_KEY: ${CF_API_KEY}
+      CF_API_KEY: "$$2a$$10$$nk617ItYRS/XW2DoOUmpXO4uHua1Mb0j5kFwl.OkPi2JK7azyzN5m"
       CF_SLUG: "bullsilly"
+      CF_FORCE_SYNCHRONIZE: true
       CF_MODPACK_ZIP: "friends.zip"
+      CF_FORCE_REINSTALL_MODLOADER: true
