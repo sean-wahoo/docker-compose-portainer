@@ -3,7 +3,7 @@ services:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
     networks:
-      - tor
+      # - tor
       - traefik
     env_file:
       - path: stack.env

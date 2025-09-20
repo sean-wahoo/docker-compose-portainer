@@ -1,0 +1,26 @@
+volumes:
+  sabnzbd:
+    name: sabnzbd-config
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /docker-data/sabnzbd
+  i2pconfig:
+  i2psnark:
+  qbittorrent:
+  nfs_sabnzbd:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/sabnzbd"
+  nfs_qbittorrent:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/qbittorrent"
+  nfs_i2psnark:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/downloads/i2psnark"
