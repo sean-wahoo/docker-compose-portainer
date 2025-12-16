@@ -121,6 +121,14 @@ configs:
             loadBalancer:
               servers:
                 - http://10.69.2.227:8080
+          qbittorrent-svc:
+            loadBalancer:
+              servers:
+                - http://10.69.1.10:30024
+          sabnzbd-svc:
+            loadBalancer:
+              servers:
+                - http://10.69.1.10:30055
         routers:
           traefik:
             entryPoints: websecure
@@ -175,5 +183,17 @@ configs:
             entryPoints: websecure
             rule: "Host(`pt-node-000.seanreichel.com`)"
             service: pt-node-000-svc
+            tls:
+              certresolver: myresolver
+          qbittorrent:
+            entryPoints: qbittorrent
+            rule: "Host(`qbittorrent.seanreichel.com`)"
+            service: qbittorrent-svc
+            tls:
+              certresolver: myresolver
+          sabnzbd:
+            entryPoints: sabnzbd
+            rule: "Host(`sabnzbd.seanreichel.com`)"
+            service: sabnzbd-svc
             tls:
               certresolver: myresolver
