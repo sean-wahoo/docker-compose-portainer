@@ -124,11 +124,11 @@ configs:
           qbittorrent-svc:
             loadBalancer:
               servers:
-                - http://10.69.1.10:30024
+                - url: http://10.69.1.10:30024
           sabnzbd-svc:
             loadBalancer:
               servers:
-                - http://10.69.1.10:30055
+                - url: http://10.69.1.10:30055
         routers:
           traefik:
             entryPoints: websecure
