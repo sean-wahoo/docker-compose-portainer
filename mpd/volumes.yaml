@@ -3,4 +3,4 @@ volumes:
     driver_opts:
       type: "nfs"
       o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
-      device: ":/mnt/plex-media/music"
+      device: ":/mnt/media/music"
