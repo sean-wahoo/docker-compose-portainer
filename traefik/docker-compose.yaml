@@ -186,13 +186,13 @@ configs:
             tls:
               certresolver: myresolver
           qbittorrent:
-            entryPoints: qbittorrent
+            entryPoints: websecure
             rule: "Host(`qbittorrent.seanreichel.com`)"
             service: qbittorrent-svc
             tls:
               certresolver: myresolver
           sabnzbd:
-            entryPoints: sabnzbd
+            entryPoints: websecure
             rule: "Host(`sabnzbd.seanreichel.com`)"
             service: sabnzbd-svc
             tls:
