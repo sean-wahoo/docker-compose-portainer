@@ -155,8 +155,7 @@ configs:
             service: jellyfin-svc
             tls:
               certresolver: myresolver
-            middlewares:
-              - jellyfin-middleware
+            
           traefik:
             entryPoints: websecure
             rule: "Host(`traefik.seanreichel.com`)"
