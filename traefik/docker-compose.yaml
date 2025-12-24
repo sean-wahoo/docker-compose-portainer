@@ -19,6 +19,7 @@ configs:
           directory: /providers
           watch: true
         docker:
+          endpoint: unix:///var/run/docker.sock
           exposedByDefault: false
           network: traefik
 
@@ -76,6 +77,20 @@ configs:
               customFrameOptionsValue: SAMEORIGIN
               customRequestHeaders:
                 X-Forwarded-Proto: https
+          jellyfin-middleware:
+            headers:
+              sslRedirect: true
+              sslHost: jellyfin.seanreichel.com
+              sslForceHost: true
+              stsSeconds: 315360000
+              stsIncludeSubdomains: true
+              stsPreload: true
+              forceSTSHeader: true
+              frameDeny: true
+              contentTypeNosniff: true
+              customFrameOptionsValue: SAMEORIGIN
+              customResponseHeaders:
+                X-Robots-Tag: noindex,nofollow,nosnippet,noarchive,notranslate,noimageindex
           pt-cors:
             headers:
               accessControlAllowOriginList: "*"
@@ -203,5 +218,5 @@ configs:
             service: jellyfin-svc
             tls:
               certresolver: myresolver
-            
-
+            middlewares:
+              - jellyfin-middleware
