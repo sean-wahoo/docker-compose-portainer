@@ -79,15 +79,7 @@ configs:
                 X-Forwarded-Proto: https
           jellyfin-middleware:
             headers:
-              sslRedirect: true
-              sslHost: jellyfin.seanreichel.com
-              sslForceHost: true
-              stsSeconds: 315360000
-              stsIncludeSubdomains: true
-              stsPreload: true
-              forceSTSHeader: true
-              frameDeny: true
-              contentTypeNosniff: true
+              
               customFrameOptionsValue: 'allow-from https://seanreichel.com'
               customResponseHeaders:
                 X-Robots-Tag: noindex,nofollow,nosnippet,noarchive,notranslate,noimageindex
