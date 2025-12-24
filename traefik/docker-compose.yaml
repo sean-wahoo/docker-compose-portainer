@@ -88,7 +88,7 @@ configs:
               forceSTSHeader: true
               frameDeny: true
               contentTypeNosniff: true
-              customFrameOptionsValue: 'allow-from https://seanreichel.com'
+              customFrameOptionsValue: SAMEORIGIN
               customResponseHeaders:
                 X-Robots-Tag: noindex,nofollow,nosnippet,noarchive,notranslate,noimageindex
           pt-cors:
@@ -156,7 +156,7 @@ configs:
             tls:
               certresolver: myresolver
             middlewares:
-              - default-headers
+              - jellyfin-middleware
           traefik:
             entryPoints: websecure
             rule: "Host(`traefik.seanreichel.com`)"
