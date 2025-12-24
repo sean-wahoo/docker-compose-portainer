@@ -19,7 +19,6 @@ configs:
           directory: /providers
           watch: true
         docker:
-          endpoint: unix:///var/run/docker.sock
           exposedByDefault: false
           network: traefik
 
@@ -122,10 +121,6 @@ configs:
             loadBalancer:
               servers:
                 - url: https://10.69.1.1
-          pt-node-000-svc:
-            loadBalancer:
-              servers:
-                - http://10.69.2.227:8080
           qbittorrent-svc:
             loadBalancer:
               servers:
