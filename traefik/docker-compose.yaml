@@ -77,6 +77,20 @@ configs:
               customFrameOptionsValue: SAMEORIGIN
               customRequestHeaders:
                 X-Forwarded-Proto: https
+          jellyfin-middleware:
+            headers:
+              sslRedirect: true
+              sslHost: jellyfin.seanreichel.com
+              sslForceHost: true
+              stsSeconds: 315360000
+              stsIncludeSubdomains: true
+              stsPreload: true
+              forceSTSHeader: true
+              frameDeny: true
+              contentTypeNosniff: true
+              customFrameOptionsValue: 'allow-from https://seanreichel.com'
+              customResponseHeaders:
+                X-Robots-Tag: noindex,nofollow,nosnippet,noarchive,notranslate,noimageindex
           pt-cors:
             headers:
               accessControlAllowOriginList: "*"
@@ -87,6 +101,11 @@ configs:
                 - default-headers
                 - pt-cors
         services:
+          jellyfin-svc:
+            loadBalancer:
+              passHostHeader: true
+              server:
+                - url: http://10.69.1.10:30013
           proxmox-sachiel-svc:
             loadBalancer:
               passHostHeader: true
@@ -130,6 +149,14 @@ configs:
               servers:
                 - url: http://10.69.1.10:30055
         routers:
+          jellyfin:
+            entryPoints: websecure
+            rule: "Host(`jellyfin.seanreichel.com`)"
+            service: jellyfin-svc
+            tls:
+              certResolver: myresolver
+            middlewares:
+              - jellyfin-middleware
           traefik:
             entryPoints: websecure
             rule: "Host(`traefik.seanreichel.com`)"
