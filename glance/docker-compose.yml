@@ -1,3 +1,7 @@
+networks:
+  traefik:
+    name: traefik
+    external: true
 services:
   glance:
     container_name: glance
