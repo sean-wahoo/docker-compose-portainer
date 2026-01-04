@@ -9,6 +9,12 @@ services:
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    ports:
-      - 8080:8080
+    # ports:
+    #   - 9090:9090
     env_file: .env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.glance.rule=Host(`glance.seanreichel.com`)"
+      - "traefik.http.routers.glance.entrypoints=websecure"
+      - "traefik.http.routers.glance.tls.certresolver=myresolver"
+      - "traefik.http.services.glance.loadbalancer.server.port=8080"
