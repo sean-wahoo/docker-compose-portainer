@@ -85,7 +85,6 @@
           widgets:
             - type: hacker-news
             - type: lobsters
-        - type: docker-containers
           hide-by-default: false
         - type: videos
           channels:
@@ -113,6 +112,7 @@
             - type: reddit
               subreddit: homelab
               show-thumbnails: true
+        - type: docker-containers
     - size: small
       widgets:
         - type: weather
