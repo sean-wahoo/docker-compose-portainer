@@ -6,6 +6,64 @@
       widgets:
         - type: calendar
           first-day-of-week: monday
+        - type: bookmarks
+          groups:
+            - links:
+                - title: Youtube
+                  url: https://youtube.com
+                  icon: si:youtube
+                - title: Reddit
+                  url: https://reddit.com
+                  icon: si:reddit
+                - title: Github
+                  url: https://github.com/sean-wahoo
+                  icon: si:github
+            - title: Wikis
+              links:
+                - title: Arch
+                  url: https://wiki.archlinux.org/
+                - title: OSRS Wiki
+                  url: https://oldschool.runescape.wiki/
+                - title: Factorio Wiki
+                  url: https://wiki.factorio.com/
+                - title: BG3 Wiki
+                  url: https://bg3.wiki/
+                - title: No Man's Sky Resources
+                  url: https://www.nomansskyresources.com/
+            - title: Services
+              links:
+                - title: Portainer
+                  url: https://portainer.seanreichel.com
+                  icon: si:portainer
+                - title: Unifi
+                  url: https://ui.seanreichel.com
+                  icon: si:ubiquiti
+                - title: Truenas
+                  url: https://truenas.seanreichel.com
+                  icon: si:truenas
+                - title: Adguard
+                  url: https://adguard.seanreichel.com
+                  icon: si:adguard
+            - title: Media
+              links:
+                - title: Jellyfin
+                  url: https://jellyfin.seanreichel.com
+                  icon: si:jellyfin
+                - title: MusicBrainz
+                  url: https://musicbrainz.org/
+                  icon: si:musicbrainz
+                - title: lidarr
+                  url: https://lidarr.seanreichel.com
+                  icon: sh:lidarr
+                - title: sonarr
+                  url: https://sonarr.seanreichel.com
+                  icon: sh:sonarr
+                - title: radarr
+                  url: https://radarr.seanreichel.com
+                  icon: sh:radarr
+                - title: prowlarr
+                  url: https://prowlarr.seanreichel.com
+                  icon: sh:prowlarr
         - type: rss
           limit: 10
           collapse-after: 3
@@ -41,7 +99,7 @@
         - type: group
           widgets:
             - type: reddit
-              subreddit: technology
+              subreddit: worldnews
               show-thumbnails: true
             - type: reddit
               subreddit: unixporn
@@ -64,14 +122,45 @@
           # Optionally hide the location from being displayed in the widget
           # hide-location: true
         - type: to-do
-        - type: markets
-          markets:
-            - symbol: SPY
-              name: S&P 500
-            - symbol: BTC-USD
-              name: Bitcoin
-            - symbol: XMR-USD
-              name: Monero
+        - type: monitor
+          cache: 1m
+          title: Services
+          sites:
+            - title: Traefik
+              url: https://traefik.seanreichel.com
+              icon: sh:traefik
+            - title: adguard
+              url: https://adguard.seanreichel.com
+              icon: si:adguard
+            - title: portainer
+              url: https://portainer.seanreichel.com
+              icon: sh:portainer
+            - title: jellyfin
+              url: https://jellyfin.seanreichel.com
+              icon: sh:jellyfin
+            - title: lidarr
+              url: https://lidarr.seanreichel.com
+              icon: sh:lidarr
+            - title: sonarr
+              url: https://sonarr.seanreichel.com
+              icon: sh:sonarr
+            - title: radarr
+              url: https://radarr.seanreichel.com
+              icon: sh:radarr
+            - title: sabnzbd
+              url: https://sabnzbd.seanreichel.com
+              icon: sh:sabnzbd
+            - title: qbittorrent
+              url: https://qbittorrent.seanreichel.com
+              icon: sh:qbittorrent
+        # - type: markets
+        #   markets:
+        #     - symbol: SPY
+        #       name: S&P 500
+        #     - symbol: BTC-USD
+        #       name: Bitcoin
+        #     - symbol: XMR-USD
+        #       name: Monero
         - type: releases
           cache: 1d
           # Without authentication the Github API allows for up to 60 requests per hour. You can create a
