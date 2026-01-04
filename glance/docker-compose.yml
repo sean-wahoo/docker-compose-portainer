@@ -4,13 +4,11 @@ services:
     image: glanceapp/glance
     restart: unless-stopped
     volumes:
-      - ./config:/app/config
-      - ./assets:/app/assets
+      - /docker-data/glance/config:/app/config
+      - /docker-data/glance/assets:/app/assets
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    # ports:
-    #   - 9090:9090
     env_file: .env
     labels:
       - "traefik.enable=true"
