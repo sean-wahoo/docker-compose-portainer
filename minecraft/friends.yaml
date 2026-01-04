@@ -11,7 +11,7 @@ services:
       - friends-server:/data
     env_file:
       - stack.env
-    environment: 
+    environment:
       SERVER_NAME: friends
       LEVEL: friends_level
       TYPE: AUTO_CURSEFORGE
