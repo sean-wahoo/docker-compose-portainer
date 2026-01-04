@@ -112,7 +112,6 @@
             - type: reddit
               subreddit: homelab
               show-thumbnails: true
-        - type: docker-containers
     - size: small
       widgets:
         - type: weather
