@@ -24,3 +24,7 @@ services:
       - "traefik.http.routers.adguard.entrypoints=websecure"
       - "traefik.http.routers.adguard.tls.certresolver=myresolver"
       - "traefik.http.services.adguard.loadbalancer.server.port=3000"
+      - "glance.name=adguard"
+      - "glance.icon=si:adguard"
+      - "glance.url=https://adguard.seanreichel.com"
+      - "glance.description=Self Hosted DNS"
