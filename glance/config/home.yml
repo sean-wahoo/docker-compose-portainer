@@ -121,37 +121,46 @@
           # Optionally hide the location from being displayed in the widget
           # hide-location: true
         - type: to-do
-        - type: monitor
-          cache: 1m
-          title: Services
-          sites:
-            - title: Traefik
-              url: https://traefik.seanreichel.com
-              icon: sh:traefik
-            - title: adguard
-              url: https://adguard.seanreichel.com
-              icon: si:adguard
-            - title: portainer
-              url: https://portainer.seanreichel.com
-              icon: sh:portainer
-            - title: jellyfin
-              url: https://jellyfin.seanreichel.com
-              icon: sh:jellyfin
-            - title: lidarr
-              url: https://lidarr.seanreichel.com
-              icon: sh:lidarr
-            - title: sonarr
-              url: https://sonarr.seanreichel.com
-              icon: sh:sonarr
-            - title: radarr
-              url: https://radarr.seanreichel.com
-              icon: sh:radarr
-            - title: sabnzbd
-              url: https://sabnzbd.seanreichel.com
-              icon: sh:sabnzbd
-            - title: qbittorrent
-              url: https://qbittorrent.seanreichel.com
-              icon: sh:qbittorrent
+        - type: docker-containers
+          hide-by-default: true
+          title: Service Containers
+          category: services
+        - type: docker-containers
+          hide-by-default: true
+          title: Arr Containers
+          category: arr
+
+        # - type: monitor
+        #   cache: 1m
+        #   title: Services
+        #   sites:
+        #     - title: Traefik
+        #       url: https://traefik.seanreichel.com
+        #       icon: sh:traefik
+        #     - title: adguard
+        #       url: https://adguard.seanreichel.com
+        #       icon: si:adguard
+        #     - title: portainer
+        #       url: https://portainer.seanreichel.com
+        #       icon: sh:portainer
+        #     - title: jellyfin
+        #       url: https://jellyfin.seanreichel.com
+        #       icon: sh:jellyfin
+        #     - title: lidarr
+        #       url: https://lidarr.seanreichel.com
+        #       icon: sh:lidarr
+        #     - title: sonarr
+        #       url: https://sonarr.seanreichel.com
+        #       icon: sh:sonarr
+        #     - title: radarr
+        #       url: https://radarr.seanreichel.com
+        #       icon: sh:radarr
+        #     - title: sabnzbd
+        #       url: https://sabnzbd.seanreichel.com
+        #       icon: sh:sabnzbd
+        #     - title: qbittorrent
+        #       url: https://qbittorrent.seanreichel.com
+        #       icon: sh:qbittorrent
         # - type: markets
         #   markets:
         #     - symbol: SPY

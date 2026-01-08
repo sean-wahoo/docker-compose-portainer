@@ -17,3 +17,9 @@ services:
       - "traefik.http.routers.prowlarr.entrypoints=websecure"
       - "traefik.http.routers.prowlarr.tls.certresolver=myresolver"
       - "traefik.http.services.prowlarr.loadbalancer.server.port=9696"
+      - "glance.name=Prowlarr"
+      - "glance.icon=si:prowlarr"
+      - "glance.description=Indexer Management"
+      - "glance.category=arr"
+      - "glance.hide=false"
+

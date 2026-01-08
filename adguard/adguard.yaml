@@ -28,3 +28,5 @@ services:
       - "glance.icon=si:adguard"
       - "glance.url=https://adguard.seanreichel.com"
       - "glance.description=Self Hosted DNS"
+      - "glance.category=services"
+      - "glance.hide=false"

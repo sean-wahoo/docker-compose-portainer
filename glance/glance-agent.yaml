@@ -4,3 +4,7 @@ services:
     image: glanceapp/agent
     ports:
       - 27973:27973
+    labels:
+      - "glance.name=glance agent"
+      - "glance.icon=si:glance"
+      - "glance.parent=glance"
