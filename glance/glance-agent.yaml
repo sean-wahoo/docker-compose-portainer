@@ -6,5 +6,5 @@ services:
       - 27973:27973
     labels:
       - "glance.name=glance agent"
-      - "glance.icon=si:glance"
+      - "glance.icon=sh:glance"
       - "glance.parent=glance"

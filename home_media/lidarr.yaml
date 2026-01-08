@@ -20,7 +20,7 @@ services:
       - "traefik.http.routers.lidarr.tls.certresolver=myresolver"
       - "traefik.http.services.lidarr.loadbalancer.server.port=8686"
       - "glance.name=Lidarr"
-      - "glance.icon=si:lidarr"
+      - "glance.icon=sh:lidarr"
       - "glance.description=Music Library Management"
       - "glance.category=arr"
       - "glance.hide=false"
