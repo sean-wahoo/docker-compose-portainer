@@ -11,6 +11,6 @@ services:
       - "glance.name=Flaresolverr"
       - "glance.icon=sh:flaresolverr"
       - "glance.description=Cloudflare Solver"
-      - "glance.category=arr"
+      - "glance.category=media"
       - "glance.hide=false"
 

@@ -8,3 +8,5 @@ services:
       - "glance.name=glance agent"
       - "glance.icon=sh:glance"
       - "glance.parent=glance"
+      - "glance.category=services"
+      - "glance.hide=false"

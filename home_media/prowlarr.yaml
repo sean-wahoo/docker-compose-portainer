@@ -20,6 +20,6 @@ services:
       - "glance.name=Prowlarr"
       - "glance.icon=sh:prowlarr"
       - "glance.description=Indexer Management"
-      - "glance.category=arr"
+      - "glance.category=media"
       - "glance.hide=false"
 

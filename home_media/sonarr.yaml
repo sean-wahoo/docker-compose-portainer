@@ -23,5 +23,5 @@ services:
       - "glance.name=Sonarr"
       - "glance.icon=sh:sonarr"
       - "glance.description=TV Library Management"
-      - "glance.category=arr"
+      - "glance.category=media"
       - "glance.hide=false"
