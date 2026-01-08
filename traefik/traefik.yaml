@@ -32,3 +32,8 @@ services:
       - "traefik.http.middlewares.default-headers.headers.stsseconds=15552000"
       - "traefik.http.middlewares.default-headers.headers.customframeoptionsvalue=SAMEORIGIN"
       - "traefik.http.middlewares.default-headers.headers.customRequestHeaders.x-forwarded-proto=https"
+      - "glance.name=Traefik"
+      - "glance.icon=si:traefik"
+      - "glance.description=Reverse Proxy"
+      - "glance.category=arr"
+      - "glance.hide=false"

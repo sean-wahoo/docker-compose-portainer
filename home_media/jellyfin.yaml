@@ -32,3 +32,9 @@ services:
       - "traefik.http.routers.jellyfin.tls.certresolver=myresolver"
       - "traefik.http.services.jellyfin.loadbalancer.server.port=8096"
       - "traefik.http.services.jellyfin.loadbalancer.passHostHeader=true"
+      - "glance.name=Jellyfin"
+      - "glance.icon=si:jellyfin"
+      - "glance.description=Media Server"
+      - "glance.category=media"
+      - "glance.hide=false"
+

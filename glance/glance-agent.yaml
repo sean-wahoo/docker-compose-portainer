@@ -4,5 +4,12 @@ services:
     image: glanceapp/agent
     ports:
       - 27973:27973
+<<<<<<< HEAD
     volumes:
       - /:/storage:ro
+=======
+    labels:
+      - "glance.name=glance agent"
+      - "glance.icon=si:glance"
+      - "glance.parent=glance"
+>>>>>>> f8a1f16c98923dc831bca1b9bbc3d8b18280b519
