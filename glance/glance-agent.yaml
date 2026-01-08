@@ -1,0 +1,6 @@
+services:
+  glance-agent:
+    container_name: glance-agent
+    image: glanceapp/agent
+    ports:
+      - 27973:27973

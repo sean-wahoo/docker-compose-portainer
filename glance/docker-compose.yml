@@ -2,23 +2,6 @@ networks:
   traefik:
     name: traefik
     external: true
-services:
-  glance:
-    container_name: glance
-    image: glanceapp/glance
-    restart: unless-stopped
-    networks:
-      - traefik
-    volumes:
-      - /docker-data/glance/config:/app/config
-      - /docker-data/glance/assets:/app/assets
-      - /etc/localtime:/etc/localtime:ro
-      # Optionally, also mount docker socket if you want to use the docker containers widget
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    env_file: .env
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.glance.rule=Host(`glance.seanreichel.com`)"
-      - "traefik.http.routers.glance.entrypoints=websecure"
-      - "traefik.http.routers.glance.tls.certresolver=myresolver"
-      - "traefik.http.services.glance.loadbalancer.server.port=8080"
+include:
+  - glance.yaml
+  - glance-agent.yaml
