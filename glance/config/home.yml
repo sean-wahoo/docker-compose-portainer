@@ -71,7 +71,7 @@
           feeds:
             - url: https://selfh.st/rss/
               title: selfh.st
-            - url: http://associated-press.s3-website-us-east-1.amazonaws.com/world-news.xml
+            - url: "https://news.google.com/rss/search?q=when:24h+allinurl:apnews.com&hl=en-US&gl=US&ceid=US:en"
               title: apnews
             - url: https://www.joshwcomeau.com/rss.xml
               title: Josh Comeau
