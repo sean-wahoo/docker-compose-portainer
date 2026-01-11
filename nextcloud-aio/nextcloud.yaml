@@ -19,7 +19,7 @@ services:
       - "traefik.http.routers.nextcloud.rule=Host(`nextcloud.seanreichel.com`)"
       - "traefik.http.routers.nextcloud.entrypoints=websecure"
       - "traefik.http.routers.nextcloud.tls.certresolver=myresolver"
-      - "traefik.http.services.nextcloud.loadbalancer.server.port=3000"
+      - "traefik.http.services.nextcloud.loadbalancer.server.port=8080"
       - "glance.name=nextcloud"
       - "glance.icon=si:nextcloud"
       - "glance.url=https://nextcloud.seanreichel.com"
