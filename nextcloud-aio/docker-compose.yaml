@@ -1,7 +1,9 @@
 include:
   - volumes.yaml
   - nextcloud.yaml
-  
+
 networks:
+  nextcloud-aio:
+    external: false
   traefik:
     external: true
