@@ -1,0 +1,8 @@
+volumes:
+  nextcloud_aio_mastercontainer:
+    name: nextcloud_aio_mastercontainer
+  truenas_nextcloud_nfs:
+    driver_opts:
+      type: "nfs"
+      o: "addr=10.69.1.10,nolock,soft,rw,nfsvers=4"
+      device: ":/mnt/filestorage/nextcloud"

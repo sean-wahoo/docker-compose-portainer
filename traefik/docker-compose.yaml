@@ -130,10 +130,6 @@ configs:
             loadBalancer:
               servers:
                 - url: http://10.69.1.10:30055
-          nextcloud-svc:
-            loadBalancer:
-              servers:
-                - url: http://10.69.1.10:30027
         routers:
           traefik:
             entryPoints: websecure
@@ -203,9 +199,3 @@ configs:
               certresolver: myresolver
             middlewares:
                     - default-headers
-          nextcloud:
-            entryPoints: websecure
-            rule: "Host(`nextcloud.seanreichel.com`)"
-            service: nextcloud-svc
-            tls:
-              certresolver: myresolver

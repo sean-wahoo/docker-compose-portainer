@@ -1,0 +1,7 @@
+include:
+  - volumes.yaml
+  - nextcloud.yaml
+  
+networks:
+  traefik:
+    external: true
