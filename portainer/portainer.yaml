@@ -20,7 +20,7 @@ services:
       traefik.http.routers.portainer.tls: true
       traefik.http.routers.portainer.tls.certresolver: myresolver
       glance.name: Portainer
-      glance.icon: si:portainer
+      glance.icon: sh:portainer
       glance.description: Container Management
       glance.category: services
       glance.hide: false

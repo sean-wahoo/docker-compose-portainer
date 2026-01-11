@@ -9,8 +9,8 @@ services:
     restart: unless-stopped
     labels:
       - "glance.name=Flaresolverr"
-      - "glance.icon=si:flaresolverr"
+      - "glance.icon=sh:flaresolverr"
       - "glance.description=Cloudflare Solver"
-      - "glance.category=arr"
+      - "glance.category=media"
       - "glance.hide=false"
 

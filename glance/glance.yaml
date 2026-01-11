@@ -19,7 +19,7 @@ services:
       - "traefik.http.routers.glance.tls.certresolver=myresolver"
       - "traefik.http.services.glance.loadbalancer.server.port=8080"
       - "glance.name=glance"
-      - "glance.icon=si:glance"
+      - "glance.icon=sh:glance"
       - "glance.url=https://glance.seanreichel.com"
       - "glance.description=Homepage"
       - "glance.category=services"

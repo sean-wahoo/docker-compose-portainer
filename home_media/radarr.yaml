@@ -21,8 +21,8 @@ services:
       - "traefik.http.routers.radarr.tls.certresolver=myresolver"
       - "traefik.http.services.radarr.loadbalancer.server.port=7878"
       - "glance.name=Radarr"
-      - "glance.icon=si:radarr"
+      - "glance.icon=sh:radarr"
       - "glance.description=Movie Library Management"
-      - "glance.category=arr"
+      - "glance.category=media"
       - "glance.hide=false"
 
