@@ -7,7 +7,6 @@ services:
     networks:
       - traefik
     volumes:
-      - /docker-data/adguard/workdir:/opt/adguardhome/work
       - /docker-data/adguard/confdir:/opt/adguardhome/conf
     ports:
       - "53:53"
@@ -25,7 +24,7 @@ services:
       - "traefik.http.routers.adguard.tls.certresolver=myresolver"
       - "traefik.http.services.adguard.loadbalancer.server.port=3000"
       - "glance.name=adguard"
-      - "glance.icon=si:adguard"
+      - "glance.icon=sh:adguard"
       - "glance.url=https://adguard.seanreichel.com"
       - "glance.description=Self Hosted DNS"
       - "glance.category=services"
