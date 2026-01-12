@@ -71,11 +71,7 @@
           feeds:
             - url: https://selfh.st/rss/
               title: selfh.st
-<<<<<<< HEAD
             - url: https://news.google.com/rss/search?q=when:24h+allinurl:apnews.com&hl=en-US&gl=US&ceid=US:en
-=======
-            - url: "https://news.google.com/rss/search?q=when:24h+allinurl:apnews.com&hl=en-US&gl=US&ceid=US:en"
->>>>>>> f8a1f16c98923dc831bca1b9bbc3d8b18280b519
               title: apnews
         - type: twitch-channels
           channels:
@@ -122,58 +118,6 @@
           hour-format: 12h # alternatively "24h"
           # Optionally hide the location from being displayed in the widget
           # hide-location: true
-<<<<<<< HEAD
-        - type: server-stats
-          servers:
-            - type: local
-              name: Shamshel (local)
-              hide-mountpoints-by-default: true
-              mountpoints:
-                "/":
-                  hide: false
-                  name: root
-            - type: remote
-              name: TrueNAS
-              url: http://10.69.1.10:27973
-              hide-mountpoints-by-default: true
-              mountpoints:
-                "/storage":
-                  hide: false
-                  name: root
-        - type: docker-containers
-          hide-by-default: true
-        - type: monitor
-          cache: 1m
-          title: Services
-          sites:
-            - title: Traefik
-              url: https://traefik.seanreichel.com
-              icon: sh:traefik
-            - title: adguard
-              url: https://adguard.seanreichel.com
-              icon: si:adguard
-            - title: portainer
-              url: https://portainer.seanreichel.com
-              icon: sh:portainer
-            - title: jellyfin
-              url: https://jellyfin.seanreichel.com
-              icon: sh:jellyfin
-            - title: lidarr
-              url: https://lidarr.seanreichel.com
-              icon: sh:lidarr
-            - title: sonarr
-              url: https://sonarr.seanreichel.com
-              icon: sh:sonarr
-            - title: radarr
-              url: https://radarr.seanreichel.com
-              icon: sh:radarr
-            - title: sabnzbd
-              url: https://sabnzbd.seanreichel.com
-              icon: sh:sabnzbd
-            - title: qbittorrent
-              url: https://qbittorrent.seanreichel.com
-              icon: sh:qbittorrent
-=======
         - type: to-do
         - type: docker-containers
           hide-by-default: true
@@ -215,7 +159,6 @@
         #     - title: qbittorrent
         #       url: https://qbittorrent.seanreichel.com
         #       icon: sh:qbittorrent
->>>>>>> f8a1f16c98923dc831bca1b9bbc3d8b18280b519
         # - type: markets
         #   markets:
         #     - symbol: SPY
