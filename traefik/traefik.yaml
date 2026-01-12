@@ -12,10 +12,10 @@ services:
       - "443:443"
       - "8080:8080"
     configs:
+      - source: file_provider.yaml
+        target: /providers/file_provider.yml
       - source: traefik.yaml
         target: /etc/traefik/traefik.yml
-      - source: file_provider.yaml
-        target: /etc/providers/file_provider.yml
     volumes:
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"

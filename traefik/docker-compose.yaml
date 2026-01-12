@@ -1,10 +1,10 @@
 version: "3.8"
+networks:
+  traefik:
+    name: traefik
 include:
   - configs.yaml
   - traefik.yaml
 volumes:
   traefik_letsencrypt:
     external: false
-networks:
-  traefik:
-    name: traefik
