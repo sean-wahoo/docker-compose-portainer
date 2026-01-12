@@ -21,10 +21,10 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock"
 
       - type: bind
-        source: traefik.yaml
+        source: ./configs/traefik.yaml
         target: /etc/traefik/traefik.yaml
       - type: bind
-        source: file_provider.yaml
+        source: ./configs/file_provider.yaml
         target: /etc/providers/file_provider.yaml
 
     labels:
