@@ -31,19 +31,18 @@ configs:
           acme:
             email: "${CF_API_EMAIL}"
             storage: /letsencrypt/acme.json
-            tlsChallenge: true
             dnsChallenge:
               provider: cloudflare
               resolvers:
                 - 1.1.1.1:53
                 - 1.0.0.1:53
+        ncresolver:
+          acme:
+            email: "${CF_API_EMAIL}"
+            storage: /letsencrypt/acme.json
+            tlsChallenge: true
 
       entryPoints:
-        pt-node:
-          address: ":8443"
-          http:
-            middlewares:
-              - default-headers
         web:
           address: ":80"
           http:
@@ -54,18 +53,34 @@ configs:
         websecure:
           address: ":443"
           http:
+          encodedCharacters:  
+            allowEncodedSlash: true
+            allowEncodedQuestionMark: true
+            allowEncodedPercent: true
             middlewares:
               - default-headers
             tls:
               domains:
                 - main: "seanreichel.com"
                   sans: "*.seanreichel.com"
-      
 
   file_provider.yaml:
     content: |
       http:
         middlewares:
+          nextcloud-secure-headers:
+            headers:
+              hostsProxyHeaders:
+                - "X-Forwarded-Host"
+              referrerPolicy: "same-origin"
+          https-redirect:
+            redirectscheme:
+              scheme: https
+          nextcloud-chain:
+            chain:
+              middlewares:
+                - https-redirect
+                - nextcloud-secure-headers
           default-headers:
             headers:
               frameDeny: true
@@ -78,16 +93,12 @@ configs:
               customFrameOptionsValue: SAMEORIGIN
               customRequestHeaders:
                 X-Forwarded-Proto: https
-          pt-cors:
-            headers:
-              accessControlAllowOriginList: "*"
-              accessControlAllowHeaders: "*"
-          pt-nodes:
-            chain:
-              middlewares:
-                - default-headers
-                - pt-cors
         services:
+          nextcloud-svc:
+            loadBalancer:
+              servers:
+                - url: "http://nextcloud-aio-apache:11000"
+
           jellyfin-svc:
             loadBalancer:
               passHostHeader: true
@@ -132,6 +143,15 @@ configs:
               servers:
                 - url: http://10.69.1.10:30055
         routers:
+          nextcloud:
+            rule: "Host(`nextcloud.seanreichel.com`)"
+            entryPoints:
+              - websecure
+            service: nextcloud-svc
+            middlewares:
+              - nextcloud-chain
+            tls:
+              certresolver: letsencrypt
           traefik:
             entryPoints: websecure
             rule: "Host(`traefik.seanreichel.com`)"
