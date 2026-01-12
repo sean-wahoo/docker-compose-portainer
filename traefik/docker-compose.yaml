@@ -7,3 +7,8 @@ volumes:
 networks:
   traefik:
     name: traefik
+configs:
+  traefik.yaml:
+    file: ./configs/traefik.yaml
+  file_provider.yaml:
+    file: ./configs/file_provider.yaml
