@@ -6,10 +6,6 @@ services:
     networks:
       - traefik
     volumes:
-<<<<<<< HEAD
-      - config:/app/config
-      - assets:/app/assets
-=======
       - ./config:/app/config
       - ./assets:/app/assets
       - /etc/localtime:/etc/localtime:ro
