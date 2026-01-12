@@ -86,7 +86,7 @@ configs:
           nextcloud-svc:
             loadBalancer:
               servers:
-                - url: http://nextcloud-aio-mastercontainer:11000
+                - url: http://nextcloud-aio-apache:11000
 
           jellyfin-svc:
             loadBalancer:
