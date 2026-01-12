@@ -126,7 +126,7 @@
         - type: docker-containers
           hide-by-default: true
           title: Arr Containers
-          category: arr
+          category: media
 
         # - type: monitor
         #   cache: 1m
