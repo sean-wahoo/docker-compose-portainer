@@ -9,6 +9,6 @@ networks:
     name: traefik
 configs:
   traefik.yaml:
-    file: ./traefik/configs/traefik.yaml
+    file: ./configs/traefik.yaml
   file_provider.yaml:
-    file: ./traefik/configs/file_provider.yaml
+    file: ./configs/file_provider.yaml
