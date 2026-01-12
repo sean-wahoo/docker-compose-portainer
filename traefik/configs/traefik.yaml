@@ -41,10 +41,10 @@ entryPoints:
   websecure:
     address: ":443"
     http:
-    encodedCharacters:  
-      allowEncodedSlash: true
-      allowEncodedQuestionMark: true
-      allowEncodedPercent: true
+      encodedCharacters:  
+        allowEncodedSlash: true
+        allowEncodedQuestionMark: true
+        allowEncodedPercent: true
       middlewares:
         - default-headers
       tls:
