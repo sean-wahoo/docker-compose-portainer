@@ -31,6 +31,7 @@ configs:
           acme:
             email: "${CF_API_EMAIL}"
             storage: /letsencrypt/acme.json
+            tlsChallenge: true
             dnsChallenge:
               provider: cloudflare
               resolvers:
