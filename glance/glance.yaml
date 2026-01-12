@@ -7,10 +7,10 @@ services:
       - traefik
     volumes:
       - type: bind
-        source: ./config
+        source: /docker-data/glance/config
         target: /app/config
       - type: bind
-        source: ./assets
+        source: /docker-data/glance/assets
         target: /app/assets
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
