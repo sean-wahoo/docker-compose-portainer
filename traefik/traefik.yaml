@@ -22,10 +22,10 @@ services:
 
       - type: bind
         source: ./configs/traefik.yaml
-        target: /etc/traefik/traefik.yaml
+        target: /etc/traefik/traefik.yml
       - type: bind
         source: ./configs/file_provider.yaml
-        target: /etc/providers/file_provider.yaml
+        target: /providers/file_provider.yml
 
     labels:
       - "traefik.enable=true"
