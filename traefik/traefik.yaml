@@ -11,14 +11,22 @@ services:
       - "80:80"
       - "443:443"
       - "8080:8080"
-    configs:
-      - source: traefik.yaml
-        target: /etc/traefik/traefik.yml
-      - source: file_provider.yaml
-        target: /etc/providers/file_provider.yml
+    # configs:
+    #   - source: traefik.yaml
+    #     target: /etc/traefik/traefik.yml
+    #   - source: file_provider.yaml
+    #     target: /etc/providers/file_provider.yml
     volumes:
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
+
+      - type: bind
+        source: ${PWD}/configs/traefik.yaml
+        target: /etc/traefik/traefik.yml
+      - type: bind
+        source: ${PWD}/configs/file_provider.yaml
+        target: /providers/file_provider.yml
+
     labels:
       - "traefik.enable=true"
 
