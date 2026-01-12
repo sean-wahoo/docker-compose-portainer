@@ -140,7 +140,7 @@ configs:
             middlewares:
               - nextcloud-chain
             tls:
-              certresolver: letsencrypt
+              certresolver: ncresolver
           traefik:
             entryPoints: websecure
             rule: "Host(`traefik.seanreichel.com`)"
