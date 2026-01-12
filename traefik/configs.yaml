@@ -1,0 +1,211 @@
+---
+configs:
+  traefik.yaml:
+    content: |
+      log:
+        level: TRACE
+      api:
+        insecure: true
+      providers:
+        file:
+          directory: /providers
+          watch: true
+        docker:
+          endpoint: unix:///var/run/docker.sock
+          exposedByDefault: false
+          network: traefik
+      serversTransport:
+        insecureSkipVerify: true 
+      certificatesResolvers:
+        myresolver:
+          acme:
+            email: "${CF_API_EMAIL}"
+            storage: /letsencrypt/acme.json
+            dnsChallenge:
+              provider: cloudflare
+              resolvers:
+                - 1.1.1.1:53
+                - 1.0.0.1:53
+        ncresolver:
+          acme:
+            email: "${CF_API_EMAIL}"
+            storage: /letsencrypt/acme.json
+            tlsChallenge: true
+
+      entryPoints:
+        web:
+          address: ":80"
+          http:
+            redirections:
+              entryPoint:
+                to: websecure
+                scheme: https
+        websecure:
+          address: ":443"
+          http:
+            encodedCharacters:  
+              allowEncodedSlash: true
+              allowEncodedQuestionMark: true
+              allowEncodedPercent: true
+            middlewares:
+              - default-headers
+            tls:
+              domains:
+                - main: "seanreichel.com"
+                  sans: "*.seanreichel.com"
+  file_provider.yaml:
+    content: |
+      http:
+        middlewares:
+          nextcloud-secure-headers:
+            headers:
+              hostsProxyHeaders:
+                - "X-Forwarded-Host"
+              referrerPolicy: "same-origin"
+          https-redirect:
+            redirectscheme:
+              scheme: https
+          nextcloud-chain:
+            chain:
+              middlewares:
+                - https-redirect
+                - nextcloud-secure-headers
+          default-headers:
+            headers:
+              frameDeny: true
+              browserXssFilter: true
+              contentTypeNosniff: true
+              forceSTSHeader: true
+              stsIncludeSubdomains: true
+              stsPreload: true
+              stsSeconds: 15552000
+              customFrameOptionsValue: SAMEORIGIN
+              customRequestHeaders:
+                X-Forwarded-Proto: https
+        services:
+          nextcloud-svc:
+            loadBalancer:
+              servers:
+                - url: "http://nextcloud-aio-apache:11000"
+
+          jellyfin-svc:
+            loadBalancer:
+              passHostHeader: true
+              servers:
+                - url: http://10.69.1.10:30013
+          proxmox-sachiel-svc:
+            loadBalancer:
+              passHostHeader: true
+              healthCheck:
+                path: "/#v1:0:18:4:::::::"
+                interval: "10s"
+                timeout: "3s"
+              servers:
+                - url: https://10.69.1.20:8006
+          proxmox-shamshel-svc:
+            loadBalancer:
+              passHostHeader: true
+              healthCheck:
+                path: "/#v1:0:18:4:::::::"
+                interval: "10s"
+                timeout: "3s"
+              servers:
+                - url: https://10.69.2.20:8006
+          truenas-svc:
+            loadBalancer:
+              servers:
+                - url: http://10.69.1.10:81
+          homeassistant-svc:
+            loadBalancer:
+              servers:
+                - url: http://10.69.2.233:8123
+          unifi-svc:
+            loadBalancer:
+              servers:
+                - url: https://10.69.1.1
+          qbittorrent-svc:
+            loadBalancer:
+              servers:
+                - url: http://10.69.1.10:30024
+          sabnzbd-svc:
+            loadBalancer:
+              servers:
+                - url: http://10.69.1.10:30055
+        routers:
+          nextcloud:
+            rule: "Host(`nextcloud.seanreichel.com`)"
+            entryPoints:
+              - websecure
+            service: nextcloud-svc
+            middlewares:
+              - nextcloud-chain
+            tls:
+              certresolver: letsencrypt
+          traefik:
+            entryPoints: websecure
+            rule: "Host(`traefik.seanreichel.com`)"
+            service: api@internal
+            tls:
+              certresolver: myresolver
+            middlewares:
+              - default-headers
+          proxmox-sachiel:
+            entryPoints: websecure
+            rule: "Host(`sachiel.seanreichel.com`)"
+            service: proxmox-sachiel-svc
+            tls: 
+              certresolver: myresolver
+            middlewares:
+              - default-headers
+          proxmox-shamshel:
+            entryPoints: websecure
+            rule: "Host(`shamshel.seanreichel.com`)"
+            service: proxmox-shamshel-svc
+            tls: 
+              certresolver: myresolver
+            middlewares:
+              - default-headers
+          truenas:
+            entryPoints: websecure
+            rule: "Host(`truenas.seanreichel.com`)"
+            service: truenas-svc
+            middlewares:
+              - default-headers
+            tls: 
+              certresolver: myresolver
+          homeassistant:
+            entryPoints: websecure
+            rule: "Host(`ha.seanreichel.com`)"
+            service: homeassistant-svc
+            middlewares:
+              - default-headers
+            tls: 
+              certresolver: myresolver
+          unifi:
+            entryPoints: websecure
+            rule: "Host(`ui.seanreichel.com`)"
+            service: unifi-svc
+            middlewares:
+              - default-headers
+            tls: 
+              certresolver: myresolver
+          qbittorrent:
+            entryPoints: websecure
+            rule: "Host(`qbittorrent.seanreichel.com`)"
+            service: qbittorrent-svc
+            tls:
+              certresolver: myresolver
+          sabnzbd:
+            entryPoints: websecure
+            rule: "Host(`sabnzbd.seanreichel.com`)"
+            service: sabnzbd-svc
+            tls:
+              certresolver: myresolver
+          jellyfin:
+            entryPoints: websecure
+            rule: "Host(`jellyfin.seanreichel.com`)"
+            service: jellyfin-svc
+            tls:
+              certresolver: myresolver
+            middlewares:
+              - default-headers
