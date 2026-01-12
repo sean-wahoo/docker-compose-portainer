@@ -132,6 +132,14 @@ configs:
               servers:
                 - url: http://10.69.1.10:30055
         routers:
+          traefik:
+            entryPoints: websecure
+            rule: "Host(`traefik.seanreichel.com`)"
+            service: api@internal
+            tls:
+              certresolver: myresolver
+            middlewares:
+              - default-headers
           nextcloud:
             rule: "Host(`nextcloud.seanreichel.com`)"
             entryPoints:
@@ -141,14 +149,6 @@ configs:
               - nextcloud-chain
             tls:
               certresolver: ncresolver
-          traefik:
-            entryPoints: websecure
-            rule: "Host(`traefik.seanreichel.com`)"
-            service: api@internal
-            tls:
-              certresolver: myresolver
-            middlewares:
-              - default-headers
           proxmox-sachiel:
             entryPoints: websecure
             rule: "Host(`sachiel.seanreichel.com`)"
