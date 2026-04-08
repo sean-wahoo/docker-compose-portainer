@@ -19,7 +19,7 @@ configs:
       certificatesResolvers:
         myresolver:
           acme:
-            email: "${CF_API_EMAIL}"
+            email: "${CLOUDFLARE_EMAIL}"
             storage: /letsencrypt/acme.json
             dnsChallenge:
               provider: cloudflare
@@ -28,7 +28,7 @@ configs:
                 - 1.0.0.1:53
         ncresolver:
           acme:
-            email: "${CF_API_EMAIL}"
+            email: "${CLOUDFLARE_EMAIL}"
             storage: /letsencrypt/acme.json
             tlsChallenge: true
 
