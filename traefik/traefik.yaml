@@ -20,17 +20,14 @@ services:
     volumes:
       - "traefik_letsencrypt:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock"
-
       # - type: bind
       #   source: ${PWD}/configs/traefik.yaml
       #   target: /etc/traefik/traefik.yml
       # - type: bind
       #   source: ${PWD}/configs/file_provider.yaml
       #   target: /providers/file_provider.yml
-
     labels:
       - "traefik.enable=true"
-
       # middlewares
       - "traefik.http.middlewares.default-headers.headers.framedeny=true"
       - "traefik.http.middlewares.default-headers.headers.browserxssfilter=true"
@@ -46,3 +43,6 @@ services:
       - "glance.description=Reverse Proxy"
       - "glance.category=services"
       - "glance.hide=false"
+secrets:
+  CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
+  CF_API_EMAIL: ${CF_API_EMAIL}
