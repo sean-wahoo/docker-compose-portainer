@@ -1,7 +1,7 @@
 services:
   portainer:
     container_name: portainer
-    image: portainer/portainer-ce:lts
+    image: portainer/portainer-ce:2.39.5
     ports:
       - 8000:8000
       - 9443:9443
@@ -24,4 +24,3 @@ services:
       glance.description: Container Management
       glance.category: services
       glance.hide: false
-
