@@ -3,6 +3,8 @@ services:
     container_name: glance
     image: glanceapp/glance
     restart: unless-stopped
+    secrets:
+      - location
     networks:
       - traefik
     dns:
@@ -31,3 +33,6 @@ services:
       - "glance.category=services"
       - "glance.hide=false"
       - "glance.id=glance"
+secrets:
+  location:
+    environment: "LOCATION"

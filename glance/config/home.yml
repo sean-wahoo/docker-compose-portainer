@@ -140,7 +140,7 @@
     - size: small
       widgets:
         - type: weather
-          location: ${LOCATION}
+          location: ${secret:location}
           units: imperial # alternatively "imperial"
           hour-format: 12h # alternatively "24h"
         - type: to-do
