@@ -64,26 +64,70 @@
                 - title: prowlarr
                   url: https://prowlarr.seanreichel.com
                   icon: sh:prowlarr
-        - type: rss
-          limit: 10
-          collapse-after: 3
-          cache: 12h
-          feeds:
-            - url: https://selfh.st/rss/
-              title: selfh.st
-            - url: https://news.google.com/rss/search?q=when:24h+allinurl:apnews.com&hl=en-US&gl=US&ceid=US:en
-              title: apnews
-        - type: twitch-channels
-          channels:
-            - zfg247
-            - majinphil
+                - type: rss
+                  limit: 10
+                  collapse-after: 3
+                  cache: 12h
+                  feeds:
     - size: full
+      define: &rss-properties
+        type: rss
+        single-line-titles: true
+        style: detailed-list
+        # show-description: true
+        limit: 8
+        collapse-after: 3
+        cache: 2h
       widgets:
         - type: group
           widgets:
             - type: hacker-news
             - type: lobsters
-          hide-by-default: false
+              sort-by: hot
+              limit: 12
+              collapse-after: 6
+              tags:
+                - linux
+                - security
+                - privacy
+                - vim
+            - title: selfh.st
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://selfh.st/rss/
+                  title: selfh.st
+            - title: AP News
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://news.google.com/rss/search?q=when:24h+allinurl:apnews.com&hl=en-US&gl=US&ceid=US:en
+                  title: AP News
+        - type: group
+          widgets:
+            - title: r/worldnews
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://reddit.com/r/worldnews/.rss
+                  title: World News
+            - title: r/unixporn
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://reddit.com/r/unixporn/.rss
+                  title: UnixPorn
+            - title: r/neovim
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://reddit.com/r/neovim/.rss
+                  title: Neovim
+            - title: r/homelab
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://reddit.com/r/homelab/.rss
+                  title: Homelab
+            - title: r/selfhosted
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://reddit.com/r/selfhosted/.rss
+                  title: Selfhosted
         - type: videos
           channels:
             - UC554eY5jNUfDq3yDOJYirOQ # destiny
@@ -93,31 +137,12 @@
             - UCp3yVOm6A55nx65STpm3tXQ # craft computing
             - UCsBjURrPoezykLs9EqgamOA # Fireship
             - UCYwVxWpjeKFWwu8TML-Te9A # jcs
-        - type: group
-          widgets:
-            - type: reddit
-              subreddit: worldnews
-              show-thumbnails: true
-            - type: reddit
-              subreddit: unixporn
-              show-thumbnails: true
-            - type: reddit
-              subreddit: neovim
-              show-thumbnails: true
-            - type: reddit
-              subreddit: selfhosted
-              show-thumbnails: true
-            - type: reddit
-              subreddit: homelab
-              show-thumbnails: true
     - size: small
       widgets:
         - type: weather
-          location: Dayton, Ohio, United States
+          location: ${LOCATION}
           units: imperial # alternatively "imperial"
           hour-format: 12h # alternatively "24h"
-          # Optionally hide the location from being displayed in the widget
-          # hide-location: true
         - type: to-do
         - type: docker-containers
           hide-by-default: true
@@ -127,52 +152,3 @@
           hide-by-default: true
           title: Arr Containers
           category: media
-
-        # - type: monitor
-        #   cache: 1m
-        #   title: Services
-        #   sites:
-        #     - title: Traefik
-        #       url: https://traefik.seanreichel.com
-        #       icon: sh:traefik
-        #     - title: adguard
-        #       url: https://adguard.seanreichel.com
-        #       icon: si:adguard
-        #     - title: portainer
-        #       url: https://portainer.seanreichel.com
-        #       icon: sh:portainer
-        #     - title: jellyfin
-        #       url: https://jellyfin.seanreichel.com
-        #       icon: sh:jellyfin
-        #     - title: lidarr
-        #       url: https://lidarr.seanreichel.com
-        #       icon: sh:lidarr
-        #     - title: sonarr
-        #       url: https://sonarr.seanreichel.com
-        #       icon: sh:sonarr
-        #     - title: radarr
-        #       url: https://radarr.seanreichel.com
-        #       icon: sh:radarr
-        #     - title: sabnzbd
-        #       url: https://sabnzbd.seanreichel.com
-        #       icon: sh:sabnzbd
-        #     - title: qbittorrent
-        #       url: https://qbittorrent.seanreichel.com
-        #       icon: sh:qbittorrent
-        # - type: markets
-        #   markets:
-        #     - symbol: SPY
-        #       name: S&P 500
-        #     - symbol: BTC-USD
-        #       name: Bitcoin
-        #     - symbol: XMR-USD
-        #       name: Monero
-        - type: releases
-          cache: 1d
-          # Without authentication the Github API allows for up to 60 requests per hour. You can create a
-          # read-only token from your Github account settings and use it here to increase the limit.
-          # token: ...
-          repositories:
-            - glanceapp/glance
-            - neovim/neovim
-            - jellyfin/jellyfin
