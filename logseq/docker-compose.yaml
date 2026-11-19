@@ -1,0 +1,11 @@
+# Portainer stack: Logseq self-hosted DB sync + semantic REST/MCP API.
+#
+# Deploy as a normal stack. The stack name controls the volume prefix, so keep
+# it as `logseq` unless you also adjust the volume name in logseq.yaml.
+networks:
+  traefik:
+    name: traefik
+    external: true
+
+include:
+  - logseq.yaml

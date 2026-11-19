@@ -1,0 +1,47 @@
+services:
+  sync-worker:
+    container_name: logseq-sync-worker
+    image: ghcr.io/${GHCR_OWNER:-yshalsager}/logseq-selfhost-sync-worker:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      COGNITO_ISSUER: ${COGNITO_ISSUER:-https://cognito-idp.us-east-1.amazonaws.com/us-east-1_dtagLnju8}
+      COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:-69cs1lgme7p8kbgld8n5kseii6}
+      COGNITO_JWKS_URL: ${COGNITO_JWKS_URL:-https://cognito-idp.us-east-1.amazonaws.com/us-east-1_dtagLnju8/.well-known/jwks.json}
+      COGNITO_CLIENT_IDS: ${COGNITO_CLIENT_IDS:-}
+      OPENAI_APPS_CHALLENGE: ${OPENAI_APPS_CHALLENGE:-}
+      DB_SYNC_ADMIN_TOKEN: ${DB_SYNC_ADMIN_TOKEN:-}
+      WRANGLER_LOG: ${WRANGLER_LOG:-info}
+    networks:
+      - traefik
+    volumes:
+      - sync_worker_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/worker/.wrangler/tmp:uid=1000,gid=1000,mode=1777
+      - /app/worker/node_modules/.mf:uid=1000,gid=1000,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.logseq.rule=Host(`logseq.seanreichel.com`)"
+      - "traefik.http.routers.logseq.entrypoints=websecure"
+      - "traefik.http.routers.logseq.tls.certresolver=myresolver"
+      - "traefik.http.services.logseq.loadbalancer.server.port=8787"
+      - "glance.name=Logseq"
+      - "glance.icon=sh:logseq"
+      - "glance.url=https://logseq.seanreichel.com"
+      - "glance.description=DB sync + MCP"
+      - "glance.category=services"
+      - "glance.hide=false"
+
+volumes:
+  sync_worker_data:
