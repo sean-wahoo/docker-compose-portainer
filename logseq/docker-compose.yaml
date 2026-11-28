@@ -1,4 +1,9 @@
-# Portainer stack: Logseq self-hosted DB sync + semantic REST/MCP API.
+# Portainer stack: self-hosted Logseq web instance (web app + sync server).
+#
+# One URL - https://logseq.seanreichel.com - serves the DB-version web app and
+# the sync backend behind it (both defined in logseq.yaml). Desktop, mobile and
+# browser clients all share the same URL. MCP runs in the desktop client, not
+# here - see README.md.
 #
 # Deploy as a normal stack. The stack name controls the volume prefix, so keep
 # it as `logseq` unless you also adjust the volume name in logseq.yaml.

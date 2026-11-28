@@ -1,47 +1,128 @@
+# Self-hosted Logseq web instance - one URL, two containers.
+#
+# https://logseq.seanreichel.com now serves the DB-version Logseq web app (PWA)
+# AND, under its API paths, the sync backend that stores the graphs:
+#   web  - ghcr.io/yshalsager/logseq-selfhost-web: static PWA built from
+#          logseq/logseq master, served by nginx
+#   sync - ghcr.io/yshalsager/logseq-selfhost-sync: db-sync Node adapter
+#          (logseq/logseq `deps/db-sync`), where the graphs actually live
+#
+# Traefik splits requests by path prefix. The api router below claims every
+# top-level path the db-sync dispatcher serves (upstream worker/dispatch.cljs):
+#   /sync /api /assets /graphs /admin /e2ee /health /openapi.json /mobile
+# Everything else (the SPA: /, /js, /css, /img, *.mjs, *.wasm) goes to the web
+# app, whose nginx falls back to index.html for unknown paths. If a future
+# sync image adds a new top-level route, add a PathPrefix to the api rule or
+# the SPA will swallow it.
+#
+# Auth is unchanged: Logseq's public Cognito pool. Every client - the web app
+# included - signs in with a normal Logseq account and the server validates
+# the JWTs (COGNITO_* vars). Email/password sign-in talks to cognito-idp
+# directly (CORS allows any origin, so it works from this hostname); the
+# hosted-UI social logins (Google etc.) only redirect to Logseq's own
+# registered origins - see README.md.
+#
+# Traefik proxies WebSocket upgrades natively - no extra labels needed.
 services:
-  sync-worker:
-    container_name: logseq-sync-worker
-    image: ghcr.io/${GHCR_OWNER:-yshalsager}/logseq-selfhost-sync-worker:${IMAGE_TAG:-latest}
+  sync:
+    container_name: logseq-sync
+    image: ghcr.io/${GHCR_OWNER:-yshalsager}/logseq-selfhost-sync:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
+      # Public URL of this server through Traefik; used for asset links and
+      # must match the Host in the router rules below.
+      DB_SYNC_BASE_URL: ${DB_SYNC_BASE_URL:-https://logseq.seanreichel.com}
+      # Logseq's public Cognito pool - the client apps use these too. Only
+      # override if you also build clients against your own pool.
       COGNITO_ISSUER: ${COGNITO_ISSUER:-https://cognito-idp.us-east-1.amazonaws.com/us-east-1_dtagLnju8}
       COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:-69cs1lgme7p8kbgld8n5kseii6}
       COGNITO_JWKS_URL: ${COGNITO_JWKS_URL:-https://cognito-idp.us-east-1.amazonaws.com/us-east-1_dtagLnju8/.well-known/jwks.json}
-      COGNITO_CLIENT_IDS: ${COGNITO_CLIENT_IDS:-}
-      OPENAI_APPS_CHALLENGE: ${OPENAI_APPS_CHALLENGE:-}
+      # Operator token (request header: x-db-sync-admin-token). Bypasses the
+      # auth check on sync/asset routes and unlocks graph-deletion endpoints -
+      # i.e. it grants data access, so treat it as a secret or leave unset.
       DB_SYNC_ADMIN_TOKEN: ${DB_SYNC_ADMIN_TOKEN:-}
-      WRANGLER_LOG: ${WRANGLER_LOG:-info}
+      # debug logs every request (incl. failing downloads); info is near-silent.
+      # DB_SYNC_LOG_LEVEL: ${DB_SYNC_LOG_LEVEL:-info}
+      DB_SYNC_LOG_LEVEL: debug
+      # Runtime defaults baked into the image (override only if you know why):
+      # DB_SYNC_PORT=8787, DB_SYNC_DATA_DIR=/app/data,
+      # DB_SYNC_STORAGE_DRIVER=sqlite, DB_SYNC_ASSETS_DRIVER=filesystem
     networks:
       - traefik
     volumes:
-      - sync_worker_data:/data
+      # Named volume so Docker seeds ownership from the image's /app/data
+      # (nonroot 65532). Stack name prefixes it: logseq_sync_data.
+      - sync_data:/app/data
     read_only: true
     tmpfs:
       - /tmp
-      - /app/worker/.wrangler/tmp:uid=1000,gid=1000,mode=1777
-      - /app/worker/node_modules/.mf:uid=1000,gid=1000,mode=1777
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      # distroless image: node lives at /nodejs/bin/node
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 5
       start_period: 60s
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.logseq.rule=Host(`logseq.seanreichel.com`)"
-      - "traefik.http.routers.logseq.entrypoints=websecure"
-      - "traefik.http.routers.logseq.tls.certresolver=myresolver"
-      - "traefik.http.services.logseq.loadbalancer.server.port=8787"
+      # Sync API: every top-level path deps/db-sync serves. The longer rule
+      # would already beat the web router by Traefik's default (rule-length)
+      # priority; explicit priorities keep the intent obvious.
+      - "traefik.http.routers.logseq-api.rule=Host(`logseq.seanreichel.com`) && (PathPrefix(`/sync`) || PathPrefix(`/api`) || PathPrefix(`/assets`) || PathPrefix(`/graphs`) || PathPrefix(`/admin`) || PathPrefix(`/e2ee`) || PathPrefix(`/health`) || PathPrefix(`/openapi.json`) || PathPrefix(`/mobile`))"
+      - "traefik.http.routers.logseq-api.entrypoints=websecure"
+      - "traefik.http.routers.logseq-api.tls.certresolver=myresolver"
+      - "traefik.http.routers.logseq-api.priority=100"
+      - "traefik.http.routers.logseq-api.service=logseq-api"
+      - "traefik.http.services.logseq-api.loadbalancer.server.port=8787"
+  web:
+    container_name: logseq-web
+    # Do NOT publish ports on this service. The app's browser storage (OPFS)
+    # only exists in secure contexts, so a plain-HTTP path to this container
+    # works from a desktop at localhost but bricks phones in an app-side
+    # reload loop. Traefik - TLS 443 plus its global :80 -> :443 redirect -
+    # is the only ingress; test phones against the https URL.
+    image: ghcr.io/${GHCR_OWNER:-yshalsager}/logseq-selfhost-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # Static PWA in unprivileged nginx: no volumes and no writable state
+    # beyond /tmp and the nginx cache dir; the app bundle is baked into the
+    # image (updates arrive by re-pulling, same cadence as the sync image).
+    networks:
+      - traefik
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # nginx-unprivileged:stable-alpine ships busybox wget
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - 8080:8080
+    labels:
+      - "traefik.enable=true"
+      # The web app itself: everything the api router does not claim.
+      - "traefik.http.routers.logseq-web.rule=Host(`logseq.seanreichel.com`)"
+      - "traefik.http.routers.logseq-web.entrypoints=websecure"
+      - "traefik.http.routers.logseq-web.tls.certresolver=myresolver"
+      - "traefik.http.routers.logseq-web.priority=1"
+      - "traefik.http.routers.logseq-web.service=logseq-web"
+      - "traefik.http.services.logseq-web.loadbalancer.server.port=8080"
       - "glance.name=Logseq"
       - "glance.icon=sh:logseq"
       - "glance.url=https://logseq.seanreichel.com"
-      - "glance.description=DB sync + MCP"
+      - "glance.description=Logseq web app + sync server (self-hosted)"
       - "glance.category=services"
       - "glance.hide=false"
-
 volumes:
-  sync_worker_data:
+  sync_data:
