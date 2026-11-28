@@ -107,8 +107,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    ports:
-      - 8080:8080
     labels:
       - "traefik.enable=true"
       # The web app itself: everything the api router does not claim.
