@@ -49,9 +49,9 @@ configs:
               allowEncodedPercent: true
             middlewares:
               - default-headers
-            # TLS is enabled on this entrypoint; the default certificate comes
-            # from tls.stores.default.defaultGeneratedCert in file_provider.yaml
-            # (v3: entryPoint http.tls.domains is not a valid option).
+            # TLS on this entrypoint; each router's certresolver selects its
+            # own certificate. (v3: entryPoint http.tls.domains was never a
+            # valid option, hence the empty block.)
             tls: {}
   file_provider.yaml:
     content: |
@@ -209,15 +209,3 @@ configs:
               certresolver: myresolver
             middlewares:
               - default-headers
-      # Default cert for any SNI with no matching certificate: the wildcard
-      # from myresolver (Cloudflare DNS challenge) instead of Traefik's
-      # self-signed default. Exact per-router certs still take precedence.
-      tls:
-        stores:
-          default:
-            defaultGeneratedCert:
-              resolver: myresolver
-              domain:
-                main: seanreichel.com
-                sans:
-                  - "*.seanreichel.com"
