@@ -1,0 +1,19 @@
+# Portainer stack: Sure - self-hosted personal finance (the community fork of
+# Maybe Finance; github.com/we-promise/sure).
+#
+# Rails web + Sidekiq worker + Postgres 16 + Redis + the bundled full-instance
+# backup service, all defined in sure.yaml. Ingress is Traefik only, at
+# https://sure.seanreichel.com (websecure entrypoint, wildcard cert) - no host
+# ports are published. Required env lives in .env here (gitignored) or, for a
+# Portainer git deploy, in the stack's environment variables. See README.md.
+#
+# Deploy as a normal stack named `sure` - the name prefixes the data volumes
+# (sure_postgres-data, sure_app-storage, ...), so keep it unless you also
+# rename the volumes in sure.yaml.
+networks:
+  traefik:
+    name: traefik
+    external: true
+
+include:
+  - sure.yaml
