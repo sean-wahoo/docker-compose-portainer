@@ -78,15 +78,22 @@ x-rails-env: &rails_env
   # Optional privacy-policy / terms URLs (footer links on login + onboarding).
   LEGAL_PRIVACY_URL: ${LEGAL_PRIVACY_URL:-}
   LEGAL_TERMS_URL: ${LEGAL_TERMS_URL:-}
-  # ---- Optional AI (chat assistant, auto-categorize, PDF imports). Off until
-  # OPENAI_ACCESS_TOKEN is set. Cloud tokens cost real money on use - set spend
-  # limits at the provider before adding. Other providers (Anthropic, local
-  # Ollama via OPENAI_URI_BASE, external assistant) also start from the anchor:
-  # copy the keys you need from upstream .env.example into here + .env.
+  # ---- Optional AI (chat assistant, auto-categorize, merchant detection,
+  # PDF imports). Off until OPENAI_ACCESS_TOKEN is set. This deployment uses
+  # ClinePass (Cline's subscription API at api.cline.bot) - see .env and
+  # .env.example. OPENAI_EXTRA_HEADERS is REQUIRED for it: non-streaming
+  # responses nest the completion under `data` unless X-Response-Format: openai
+  # is sent, and Sure never streams from custom (OPENAI_URI_BASE) providers, so
+  # without the header every chat turn and batch job fails to parse. Other
+  # providers (Anthropic, local Ollama via OPENAI_URI_BASE, external
+  # assistant) also start from the anchor: copy the keys you need from
+  # upstream .env.example into here + .env.
   OPENAI_ACCESS_TOKEN: ${OPENAI_ACCESS_TOKEN:-}
   OPENAI_MODEL: ${OPENAI_MODEL:-}
   OPENAI_URI_BASE: ${OPENAI_URI_BASE:-}
+  OPENAI_EXTRA_HEADERS: ${OPENAI_EXTRA_HEADERS:-}
   LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-}
+  LLM_MAX_RESPONSE_TOKENS: ${LLM_MAX_RESPONSE_TOKENS:-}
   OPENAI_REQUEST_TIMEOUT: ${OPENAI_REQUEST_TIMEOUT:-60}
   AI_HEALTH_PROBE_TIMEOUT: ${AI_HEALTH_PROBE_TIMEOUT:-}
   AI_HEALTH_PROBE_CACHE_TTL: ${AI_HEALTH_PROBE_CACHE_TTL:-}

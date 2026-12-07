@@ -88,7 +88,7 @@ the anchor never reaches the containers. See [`sure.yaml`](sure.yaml) and
 
 | Feature | How |
 | --- | --- |
-| AI assistant (chat, auto-categorize, PDF imports) | set `OPENAI_ACCESS_TOKEN` (+ model / `OPENAI_URI_BASE` for local OpenAI-compatible LLMs). Costs money on use; the instance-wide key is set on Settings → Self-Hosting → AI Assistant |
+| AI assistant (chat, auto-categorize, PDF imports) | already configured in `.env` via **ClinePass** (Cline's subscription API): `OPENAI_URI_BASE=https://api.cline.bot/api/v1`, `OPENAI_MODEL=cline-pass/glm-5.3`, and `OPENAI_EXTRA_HEADERS={"X-Response-Format":"openai"}` — the header is mandatory (ClinePass's non-streaming responses nest under `data` without it, and Sure never streams from custom providers). Flat $9.99/mo sub; usage draws the 5 h/weekly/monthly ClinePass quota. Other providers: set the vars here + in the `x-rails-env` anchor on `sure.yaml`. Set-before-start vars: `LLM_CONTEXT_WINDOW=128000`, `LLM_MAX_RESPONSE_TOKENS=4096` (GLM-5.3 is a reasoning model; the 512 default clips replies) |
 | Email (password resets, rule notifications) | uncomment the SMTP block in the anchor + set the values. Sent by the worker; `EMAIL_SENDER` should be an address your relay accepts |
 | Passkeys / hardware MFA | uncomment the WebAuthn block (RP ID `seanreichel.com`), set *before* users register passkeys |
 | Browser push notifications (preview, v0.7.7+) | enable **Settings → Preferences → Enable preview features**, then uncomment the `WEB_PUSH_VAPID_*` block in the anchor + set the three values (`WebPush.generate_key` for the pair — keep it forever: rotating it breaks registered browsers). Upstream [push docs](https://github.com/we-promise/sure/blob/main/docs/hosting/push-notifications.md) |
@@ -174,6 +174,8 @@ flow all differ between the two.
 | Missed daily syncs (host sleeps) | set `SIDEKIQ_CRON_GRACE_PERIOD_SECONDS=86400`, recreate with `docker compose up -d` |
 | Small host (≤512 MB) | the image already ships jemalloc/YJIT and a constrained Puma; only the sample-data generator and huge first imports exceed 512 MB |
 | AI chat "no response" | raise `AI_RESPONSE_TIMEOUT` (local LLMs need far more than 90 s) |
+| AI replies come back empty (`empty response content`) | reasoning tokens count against `LLM_MAX_RESPONSE_TOKENS` — raise it (4096 set in `.env` for GLM-5.3) |
+| AI-status page shows failed probe rows (ClinePass) | expected: Sure's health probes intentionally don't send `OPENAI_EXTRA_HEADERS`, and the `/models` check lists the pay-as-you-go catalog (no `cline-pass/` slugs). Real chat/batch requests carry the header and work — test in the app, not the status page |
 
 More: upstream [docker guide](https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md)
 (backups, encryption-key rotation, SMTP, WebAuthn, IPv6 binding) and
