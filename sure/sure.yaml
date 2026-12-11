@@ -80,11 +80,11 @@ x-rails-env: &rails_env
   LEGAL_TERMS_URL: ${LEGAL_TERMS_URL:-}
   # ---- Optional AI (chat assistant, auto-categorize, merchant detection,
   # PDF imports). Off until OPENAI_ACCESS_TOKEN is set. This deployment uses
-  # ClinePass (Cline's subscription API at api.cline.bot) - see .env and
-  # .env.example. OPENAI_EXTRA_HEADERS is REQUIRED for it: non-streaming
-  # responses nest the completion under `data` unless X-Response-Format: openai
-  # is sent, and Sure never streams from custom (OPENAI_URI_BASE) providers, so
-  # without the header every chat turn and batch job fails to parse. Other
+  # OpenRouter (OpenAI-compatible API at https://openrouter.ai/api/v1) - see
+  # .env and .env.example. It bills per token from prepaid credits, so give
+  # the key a spending limit in OpenRouter's key settings. It answers in
+  # plain OpenAI format, so OPENAI_EXTRA_HEADERS stays empty (kept for
+  # providers that need request headers). Other
   # providers (Anthropic, local Ollama via OPENAI_URI_BASE, external
   # assistant) also start from the anchor: copy the keys you need from
   # upstream .env.example into here + .env.
