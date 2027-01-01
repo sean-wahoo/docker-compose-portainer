@@ -1,20 +1,25 @@
 services:
   glance:
     container_name: glance
-    image: glanceapp/glance
+    image: glanceapp/glance:v0.8.8
     restart: unless-stopped
     secrets:
       - location
+      - adguard_username
+      - adguard_password
     networks:
       - traefik
     dns:
+      - 10.69.2.248
       - 1.1.1.1
     volumes:
       - type: bind
-        source: /docker-data/glance/config
+        # source: /docker-data/glance/config
+        source: ./config
         target: /app/config
       - type: bind
-        source: /docker-data/glance/assets
+        # source: /docker-data/glance/assets
+        source: ./assets
         target: /app/assets
       - /etc/localtime:/etc/localtime:ro
       # Optionally, also mount docker socket if you want to use the docker containers widget
@@ -36,3 +41,7 @@ services:
 secrets:
   location:
     environment: "LOCATION"
+  adguard_username:
+    environment: "ADGUARD_USERNAME"
+  adguard_password:
+    environment: "ADGUARD_PASSWORD"

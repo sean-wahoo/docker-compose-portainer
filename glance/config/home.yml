@@ -6,6 +6,21 @@
       widgets:
         - type: calendar
           first-day-of-week: sunday
+        - type: search
+          placeholder: Search the web... (!gh, !arch, !dev, !yt)
+          bangs:
+            - title: GitHub
+              shortcut: "!gh"
+              url: https://github.com/search?q={QUERY}
+            - title: Arch Wiki
+              shortcut: "!arch"
+              url: https://wiki.archlinux.org/index.php?search={QUERY}
+            - title: DevDocs
+              shortcut: "!dev"
+              url: https://devdocs.io/#q={QUERY}
+            - title: YouTube
+              shortcut: "!yt"
+              url: https://www.youtube.com/results?search_query={QUERY}
         - type: bookmarks
           groups:
             - links:
@@ -22,6 +37,10 @@
               links:
                 - title: Arch
                   url: https://wiki.archlinux.org/
+                - title: Wikipedia
+                  url: https://en.wikipedia.org/
+            - title: Games
+              links:
                 - title: OSRS Wiki
                   url: https://oldschool.runescape.wiki/
                 - title: Factorio Wiki
@@ -30,6 +49,10 @@
                   url: https://bg3.wiki/
                 - title: No Man's Sky Resources
                   url: https://www.nomansskyresources.com/
+                - title: Minecraft Wiki
+                  url: https://minecraft.wiki/
+                - title: Steam
+                  url: https://store.steampowered.com/
             - title: Services
               links:
                 - title: Portainer
@@ -69,6 +92,14 @@
                   collapse-after: 3
                   cache: 12h
                   feeds:
+        - type: clock
+          hour-format: 12h
+          timezones:
+            - timezone: America/New_York
+              label: Local
+        - type: html
+          source: |
+            <p class="color-paragraph"><span class="color-highlight">Focus:</span> Ship something small today. <a href="https://github.com/sean-wahoo" target="_blank" rel="noreferrer">Get after it &rarr;</a></p>
     - size: full
       define: &rss-properties
         type: rss
@@ -103,31 +134,141 @@
                   title: AP News
         - type: group
           widgets:
+            # Reddit blocks direct RSS/API requests from VPS IPs, so these feeds
+            # come from a public Redlib instance which fetches them server-side.
             - title: r/worldnews
               !!merge <<: *rss-properties
               feeds:
-                - url: https://reddit.com/r/worldnews/.rss
+                - url: https://redlib.hbubli.cc/r/worldnews/.rss
                   title: World News
             - title: r/unixporn
               !!merge <<: *rss-properties
               feeds:
-                - url: https://reddit.com/r/unixporn/.rss
+                - url: https://redlib.hbubli.cc/r/unixporn/.rss
                   title: UnixPorn
             - title: r/neovim
               !!merge <<: *rss-properties
               feeds:
-                - url: https://reddit.com/r/neovim/.rss
+                - url: https://redlib.hbubli.cc/r/neovim/.rss
                   title: Neovim
             - title: r/homelab
               !!merge <<: *rss-properties
               feeds:
-                - url: https://reddit.com/r/homelab/.rss
+                - url: https://redlib.hbubli.cc/r/homelab/.rss
                   title: Homelab
             - title: r/selfhosted
               !!merge <<: *rss-properties
               feeds:
-                - url: https://reddit.com/r/selfhosted/.rss
+                - url: https://redlib.hbubli.cc/r/selfhosted/.rss
                   title: Selfhosted
+        - type: group
+          widgets:
+            - type: repository
+              title: Glance repo
+              repository: glanceapp/glance
+              pull-requests-limit: 5
+              issues-limit: 3
+              commits-limit: 5
+              cache: 1h
+              # Optional: add a read-only GitHub PAT to avoid the 60 req/hr anonymous limit.
+            - type: releases
+              title: Releases
+              show-source-icon: true
+              cache: 1d
+              limit: 12
+              collapse-after: 6
+              repositories:
+                - glanceapp/glance
+                - neovim/neovim
+                - jellyfin/jellyfin
+            - title: Dev reading
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://go.dev/blog/feed.atom
+                  title: Go Blog
+                - url: https://blog.rust-lang.org/feed.xml
+                  title: Rust Blog
+                - url: https://blog.pragmaticengineer.com/rss/
+                  title: Pragmatic Engineer
+        - type: group
+          widgets:
+            - type: dns-stats
+              service: adguard
+              url: https://adguard.seanreichel.com/
+              username: ${secret:adguard_username}
+              password: ${secret:adguard_password}
+            - type: server-stats
+              title: Server stats
+              servers:
+                - type: local
+                  name: Services
+            - type: monitor
+              title: Services
+              cache: 1m
+              sites:
+                - title: Traefik
+                  url: https://traefik.seanreichel.com
+                  icon: si:traefik
+                - title: Portainer
+                  url: https://portainer.seanreichel.com
+                  icon: si:portainer
+                - title: Jellyfin
+                  url: https://jellyfin.seanreichel.com
+                  icon: si:jellyfin
+                - title: AdGuard
+                  url: https://adguard.seanreichel.com
+                  icon: si:adguard
+                - title: Nextcloud
+                  url: https://nextcloud.seanreichel.com
+                  icon: si:nextcloud
+            - type: markets
+              title: Markets
+              markets:
+                - symbol: SPY
+                  name: S&P 500
+                - symbol: BTC-USD
+                  name: Bitcoin
+                - symbol: XMR-USD
+                  name: Monero
+        - type: group
+          widgets:
+            - title: Gaming news
+              !!merge <<: *rss-properties
+              feeds:
+                - url: https://www.pcgamer.com/rss/
+                  title: PC Gamer
+                - url: https://www.rockpapershotgun.com/feed
+                  title: Rock Paper Shotgun
+                - url: https://www.eurogamer.net/feed
+                  title: Eurogamer
+            - type: custom-api
+              title: Steam Specials
+              cache: 12h
+              url: https://store.steampowered.com/api/featuredcategories?cc=us
+              template: |
+                <ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+                {{ range .JSON.Array "specials.items" }}
+                  <li>
+                    <a class="size-h4 color-highlight block text-truncate" href="https://store.steampowered.com/app/{{ .Int "id" }}/">{{ .String "name" }}</a>
+                    <ul class="list-horizontal-text">
+                      <li>{{ div (.Int "final_price" | toFloat) 100 | printf "$%.2f" }}</li>
+                      {{ $discount := .Int "discount_percent" }}
+                      <li{{ if ge $discount 40 }} class="color-positive"{{ end }}>{{ $discount }}% off</li>
+                    </ul>
+                  </li>
+                {{ end }}
+                </ul>
+            - type: custom-api
+              title: Random fact
+              cache: 6h
+              url: https://uselessfacts.jsph.pl/api/v2/facts/random
+              template: |
+                <p class="size-h4 color-paragraph">{{ .JSON.String "text" }}</p>
+            # Set MINECRAFT_MAP_URL in .env, then uncomment to embed your map:
+            # - type: iframe
+            #   title: Minecraft Map
+            #   source: ${MINECRAFT_MAP_URL}
+            #   height: 400
         - type: videos
           channels:
             - UC554eY5jNUfDq3yDOJYirOQ # destiny
